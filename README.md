@@ -6,7 +6,7 @@ Burgers, crêpes salées et crêpes sucrées à commander depuis son téléphone
 - `chef.html` : l'écran du chef, protégé par un code. Le code n'est pas dans ce dépôt, qui est public.
 - `menu.js` : ingrédients, dessins et accès à la base, partagés par les deux pages
 - `courses.html` : la liste de courses à cocher (`courses-sw.js` la garde disponible hors ligne)
-- `table.html` et `table.pdf` : la carte de table A4 à plier. Le PDF est à refaire si le menu change.
+- `table.html` et `table.pdf` : le dépliant de table A4 en 3 volets, recto verso. Le PDF est à refaire si le menu change.
 - `affiche.html` : l'affiche A4 avec le QR code, à imprimer
 - Base de données : projet Supabase « diner-noel », schéma `prive`, structure visible dans ses migrations
 

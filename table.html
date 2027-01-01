@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Diner de Noël : carte de table à plier</title>
+<title>Diner de Noël : dépliant de table en 3 volets</title>
 <link rel="stylesheet" href="style.css">
 <style>
 @page{size:A4 landscape;margin:0}
@@ -12,70 +12,104 @@ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .aide{max-width:44rem;margin:auto;padding:1.5rem 1.25rem;display:grid;gap:1rem;justify-items:start}
 .aide a{display:inline-flex;align-items:center;text-decoration:none}
 .defile{overflow-x:auto}
-.feuille{width:297mm;height:209.5mm;margin:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;line-height:1.2}
-.feuille::before,.feuille::after{content:"";position:absolute;left:50%;height:5mm;border-left:.3mm dashed #10362d;z-index:1}
-.feuille::before{top:0}.feuille::after{bottom:0}
-.face{margin:0;display:flex;flex-direction:column;min-width:0;height:209.5mm}
-.damier{height:6mm;flex:none;background-size:6mm 6mm}
-/* Avant */
-.titre{background:var(--cerise);color:#fff;text-align:center;padding:13mm 6mm 9mm}
-.titre h1{font-size:17mm}
-.titre p{font:400 8mm/1.2 Shrikhand,Georgia,serif;color:var(--moutarde);margin-top:2mm}
-.coeur{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm;text-align:center;padding:0 8mm}
-.coeur p{font-size:6.2mm;font-weight:800;line-height:1.25}
-.coeur span{display:block;color:var(--cerise)}
-.coeur img{width:80mm;display:block}
-/* Arrière */
-.dos{padding:7mm 7mm;gap:1mm;justify-content:space-between}
-.dos h2{font-size:5.8mm}
-.dos h2 span{color:var(--sapin);font-size:4.8mm}
-.etapes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
-.etapes li{background:var(--sapin);color:#fff;border-radius:3mm;padding:2mm 2.4mm;font-size:3.1mm;font-weight:600;line-height:1.22;display:grid;grid-template-columns:auto 1fr;gap:0 2mm;align-content:center}
-.etapes b{display:block;font:400 8mm/1 Shrikhand,Georgia,serif;color:var(--moutarde);align-self:center}
-.etapes i{display:block;font-style:normal;font-weight:400;color:#cfe6da;margin-top:1mm}
-.ingr{list-style:none;padding:0;margin:1mm 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6mm 1.2mm}
-.ingr li{display:grid;grid-template-columns:6.6mm minmax(0,1fr);gap:1.4mm;align-items:center;font-size:2.75mm;font-weight:800;line-height:1.08;min-height:6.6mm}
-.ingr svg{display:block;width:6.6mm;height:6.6mm}
+/* Le volet rabattu à l'intérieur fait 97 mm au lieu de 100 pour se plier sans gondoler */
+.feuille{width:297mm;height:209.5mm;margin:0 auto 1rem;display:grid;position:relative;overflow:hidden;line-height:1.2;break-after:page}
+.feuille:last-child{break-after:auto;margin-bottom:0}
+.dehors{grid-template-columns:97mm 100mm 100mm}
+.dedans{grid-template-columns:100mm 100mm 97mm}
+.volet{margin:0;min-width:0;height:209.5mm;padding:11mm 8mm 9mm;display:flex;flex-direction:column;overflow:hidden}
+.gros{font-family:Shrikhand,Georgia,serif;line-height:1.05}
+/* Couverture */
+.avant{background:var(--cerise);color:#fff;text-align:center;align-items:center;justify-content:space-between}
+.avant h1{font-size:15mm;line-height:1}
+.avant h1+p{font-size:7.5mm;color:var(--moutarde);margin-top:3mm}
+.qr{background:#fff;border-radius:6mm;padding:5mm}
+.qr img{display:block;width:62mm}
+.avant .appel{font-size:6mm;font-weight:800;line-height:1.3}
+.avant .appel span{display:block;color:var(--moutarde)}
+/* Surprise */
+.surprise{background:var(--moutarde);text-align:center;justify-content:space-between;align-items:center}
+.surprise h2{font-size:14.5mm;color:var(--cerise)}
+.surprise h2+p{font-size:8mm;margin-top:2mm}
+.surprise svg{display:block;width:72mm;height:88mm}
+.surprise .mot{font-size:5mm;font-weight:800;line-height:1.3}
+.surprise .mot span{display:block;font-weight:500;margin-top:1.5mm}
+/* Dos */
+.dos{background:var(--sapin);color:#fff;justify-content:space-between;text-align:center}
+.dos h2{font-size:12mm;color:var(--moutarde);line-height:1.02}
+.dos h2+p{font-size:5.8mm;margin-top:2mm}
+#crepes{display:grid;justify-items:center;gap:3mm}
+#crepes svg{display:block;width:44mm;height:38mm}
+.bon{font-size:8mm;color:var(--moutarde)}
+.bon+.bon{font-size:6.5mm;color:#fff;margin-top:1mm}
+.allergie{background:#fff;color:var(--cerise);border-radius:4mm;padding:4mm;text-align:center;font-size:4.3mm;font-weight:800;line-height:1.3}
+/* Plats */
+.plat{padding:7mm 6mm;gap:3mm}
+.plat.crepe{gap:7mm}.plat.sucree{gap:6mm}
+.plat>.etape+div{margin-top:1mm;margin-bottom:0}
+.plat.crepe>.etape+div{margin-top:-3mm}.plat.sucree>.etape+div{margin-top:-2mm}
+.assiette{margin-top:auto;display:grid;justify-items:center}
+.assiette svg{display:block;width:34mm;height:28mm}
+.etape{flex:none;background:var(--sapin);color:#fff;border-radius:3mm;padding:2mm 3mm;display:grid;grid-template-columns:9mm 1fr;gap:2mm;align-items:center;height:22mm;font-size:3.5mm;font-weight:700;line-height:1.2}
+.etape b{font:400 11mm/1 Shrikhand,Georgia,serif;color:var(--moutarde)}
+.etape i{display:block;font-style:normal;font-weight:400;margin-top:.6mm}
+.plat h2{font-size:8mm;color:var(--cerise);line-height:1}
+.plat h2+p{font-size:5mm;margin-top:.8mm}
+.plat h3{font-size:3.8mm;font-weight:800;background:var(--menthe);border-radius:2mm;padding:.7mm 2.4mm;margin:0}
+.plat h3 span{font-weight:500}
+.ingr{list-style:none;padding:0;margin:1mm 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5mm 1.5mm}
+.ingr li{display:grid;grid-template-columns:8mm minmax(0,1fr);gap:1.6mm;align-items:center;font-size:3.4mm;font-weight:800;line-height:1.1;min-height:8mm}
+.ingr svg{display:block;width:8mm;height:8mm}
 .ingr i{display:block;font-style:normal;font-weight:500}
 .ingr .piments{display:inline;white-space:nowrap;margin:0}
-.ingr .piments svg{display:inline-block;width:2.6mm;height:2.6mm;vertical-align:-.3mm}
-.allergie{text-align:center;font-size:3.3mm;font-weight:700;color:var(--cerise)}
-@media print{.aide{display:none}.defile{overflow:visible}}
+.ingr .piments svg{display:inline-block;width:2.8mm;height:2.8mm;vertical-align:-.3mm}
+.crepe .ingr{gap:2.2mm 1.5mm}
+.sucree .ingr{gap:3.5mm 1.5mm;margin-top:2mm}
+.sucree .ingr li{min-height:12mm;grid-template-columns:12mm minmax(0,1fr);font-size:3.8mm}
+.sucree .ingr svg{width:12mm;height:12mm}
+@media print{.aide{display:none}.defile{overflow:visible}.feuille{margin:0}}
 </style>
 </head>
 <body>
 <div class="aide">
-  <p>Imprime au format A4 paysage, d'un seul côté, à 100 % et avec les graphiques d'arrière-plan. Plie ensuite en deux sur les pointillés, l'impression vers l'extérieur, et pose la carte debout.</p>
+  <p>Imprime les 2 pages au format A4 paysage, <b>recto verso</b>, avec l'option « retourner sur le bord court », à 100 % et avec les graphiques d'arrière-plan.</p>
+  <p>Pose la feuille avec les ingrédients vers toi. Rabats d'abord le volet de droite (crêpe sucrée), puis celui de gauche par-dessus. Le QR code se retrouve devant.</p>
   <a class="btn" href="table.pdf">Ouvrir le PDF à imprimer</a>
 </div>
-<div class="defile"><div class="feuille">
-  <section class="face dos">
-    <ol class="etapes">
-      <li><b>1</b><div>Scanne et touche tes ingrédients.<i lang="nl">Scan en tik op je ingrediënten.</i></div></li>
-      <li><b>2</b><div>Mets ton prénom et envoie au chef.<i lang="nl">Vul je naam in en stuur naar de chef.</i></div></li>
-      <li><b>3</b><div>Garde la page ouverte, ça sonne quand c’est prêt.<i lang="nl">Laat de pagina open, je hoort wanneer het klaar is.</i></div></li>
-    </ol>
-    <div id="menus" style="display:contents"></div>
-    <p class="allergie">Une allergie ? Dis-le au chef. <span lang="nl">Een allergie? Zeg het aan de chef.</span></p>
+<div class="defile">
+<div class="feuille dehors">
+  <section class="volet surprise">
+    <div><h2>Surprise !</h2><p class="gros" lang="nl">Verrassing!</p></div>
+    <div id="fou"></div>
+    <p class="mot">Ce soir, il n’y a pas de menu fixe : c’est toi qui inventes ton plat.<span lang="nl">Vanavond is er geen vast menu: jij verzint je eigen gerecht.</span></p>
   </section>
-  <section class="face avant">
-    <div class="titre"><h1>Diner de Noël</h1><p lang="nl">Kerstdiner</p></div>
-    <div class="damier"></div>
-    <div class="coeur">
-      <p>Compose ton burger ou ta crêpe<span lang="nl">Maak je eigen burger of pannenkoek</span></p>
-      <img src="qr.svg" alt="QR code vers le menu">
-      <p>Scanne et commande<span lang="nl">Scan en bestel</span></p>
-    </div>
-    <div class="damier"></div>
+  <section class="volet dos">
+    <div><h2>Burgers<br>et crêpes</h2><p class="gros" lang="nl">Burgers en pannenkoeken</p></div>
+    <div id="crepes"></div>
+    <div><p class="gros bon">Bon appétit !</p><p class="gros bon" lang="nl">Smakelijk!</p></div>
+    <p class="allergie">Une allergie ? Dis-le au chef.<br><span lang="nl">Een allergie? Zeg het aan de chef.</span></p>
   </section>
-</div></div>
+  <section class="volet avant">
+    <div><h1>Diner<br>de Noël</h1><p class="gros" lang="nl">Kerstdiner</p></div>
+    <div class="qr"><img src="qr.svg" alt="QR code vers le menu"></div>
+    <p class="appel">Scanne, ou ouvre-moi !<span lang="nl">Scan, of vouw me open!</span></p>
+  </section>
+</div>
+<div class="feuille dedans" id="dedans"></div>
+</div>
 <script src="menu.js"></script>
 <script>
-/* Les ingrédients viennent de menu.js : la carte suit toujours le menu */
-const NOMS = {burger:['Burger','Burger'], crepe:['Crêpe salée','Zoute pannenkoek'], sucree:['Crêpe sucrée','Zoete pannenkoek']};
-const court = t => t.replace(/ \((sucrée|zoet).*\)/, ', $1').replace(/ \((ça pique|pikant)\)/, ', $1').replace(/ \(.*\)/, ''); // noms courts pour la carte
-$('menus').innerHTML = Object.keys(MENUS).map(m=>`<div><h2>${NOMS[m][0]}${NOMS[m][1]!==NOMS[m][0]?` <span lang="nl">${NOMS[m][1]}</span>`:''}</h2><ul class="ingr">${MENUS[m].groupes.flatMap(g=>g[1]).map(k=>{
-  const [fr,nl] = INGREDIENTS[k].map(court); return `<li>${icone(k)}<div>${fr} ${piments(k)}${nl!==fr?`<i lang="nl">${nl}</i>`:''}</div></li>`; }).join('')}</ul></div>`).join('');
+/* Les ingrédients viennent de menu.js : le dépliant suit toujours le menu */
+const ETAPES = [
+  ['Scanne le QR code et touche tes ingrédients.','Scan de QR-code en tik op je ingrediënten.'],
+  ['Mets ton prénom et envoie au chef.','Vul je naam in en stuur naar de chef.'],
+  ['Garde la page ouverte, ça sonne quand c’est prêt.','Laat de pagina open, je hoort wanneer het klaar is.']
+];
+const court = t => t.replace(/ \((sucrée|zoet).*\)/, ', $1').replace(/ \((ça pique|pikant)\)/, ', $1');
+$('fou').innerHTML = DESSIN.burger(['steak','bacon','cheddar','raclette','salade','tomate','oignon','cornichon','frits','ketchup']);
+$('crepes').innerHTML = DESSIN.crepe(['jambon','emmental','champignon','ciboulette']) + DESSIN.sucree(['tartiner','chantilly']);
+$('dedans').innerHTML = Object.keys(MENUS).map((m,i)=>`<section class="volet plat ${m}"><div class="etape"><b>${i+1}</b><div>${ETAPES[i][0]}<i lang="nl">${ETAPES[i][1]}</i></div></div><div><h2>${MENUS[m].titre[0]}</h2><p class="gros" lang="nl">${MENUS[m].titre[1]}</p></div>${MENUS[m].groupes.map(([t,l])=>`<div><h3>${t[0]}${t[1]!==t[0]?` <span lang="nl">${t[1]}</span>`:''}</h3><ul class="ingr">${l.map(k=>{
+  const [fr,nl] = INGREDIENTS[k].map(court); return `<li>${icone(k)}<div>${fr} ${piments(k)}${nl!==fr?`<i lang="nl">${nl}</i>`:''}</div></li>`; }).join('')}</ul></div>`).join('')}${m==='sucree'?`<div class="assiette">${DESSIN.sucree(['speculoos','glace'])}</div>`:''}</section>`).join('');
 </script>
 </body>
 </html>
