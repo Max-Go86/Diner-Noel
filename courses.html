@@ -10,6 +10,8 @@
 main{max-width:42rem;padding-top:2rem}
 h1{font-size:2.8rem;color:var(--cerise)}
 #compte{font-weight:700;margin:.5rem 0 1.5rem}
+#horsligne{font-size:.95rem;margin:-1rem 0 1.5rem}
+#horsligne:empty{display:none}
 h3{margin-top:1.75rem}
 ul{list-style:none;padding:0;margin:.5rem 0 0}
 #liste label{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.75rem;align-items:center;min-height:52px;padding:.5rem 0;border-top:1.5px solid #10362d30;cursor:pointer}
@@ -36,6 +38,7 @@ small{display:block;font-size:.9rem}
   <h1>Les courses</h1>
   <p>Pour 16 personnes : 10 adultes et 6 enfants.</p>
   <p id="compte" aria-live="polite"></p>
+  <p id="horsligne" role="status"></p>
   <div id="liste"></div>
   <form id="ajout">
     <label for="article">Ajouter un article</label>
@@ -125,6 +128,11 @@ document.getElementById('ajout').addEventListener('submit', e=>{
   if (a && !perso.includes(a)) { perso.push(a); ecris('courses-perso', perso); dessine(); }
 });
 dessine();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('courses-sw.js', {scope:'courses.html'}).then(r=>{
+  const pret = () => document.getElementById('horsligne').textContent = 'Liste enregistrée sur ce téléphone : elle s’ouvre aussi sans réseau.';
+  const s = r.active || r.waiting || r.installing; if (s.state==='activated') return pret();
+  s.addEventListener('statechange', ()=>{ if (s.state==='activated') pret(); });
+}).catch(()=>{});
 </script>
 </body>
 </html>
