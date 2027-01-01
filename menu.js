@@ -2,7 +2,7 @@
    Pour retirer un ingrédient du menu, enlève son nom dans MENUS. */
 const INGREDIENTS = {
   steak:['Steak haché','Hamburger'], bacon:['Bacon grillé','Bacon'], lard:['Lard grillé','Spek'], jambon:['Jambon','Ham'], serrano:['Jambon serrano','Serranoham'], saumon:['Saumon','Zalm'], oeuf:['Œuf','Ei'],
-  cheddar:['Cheddar','Cheddar'], raclette:['Raclette','Raclette'], herve:['Fromage de Herve','Hervekaas'], emmental:['Emmental râpé','Gemalen emmental'], frais:['Fromage frais','Roomkaas'], parmesan:['Parmesan','Parmezaan'], chevre:['Chèvre','Geitenkaas'],
+  cheddar:['Cheddar','Cheddar'], raclette:['Raclette','Raclette'], herve:['Fromage de Herve','Hervekaas'], emmental:['Emmental râpé','Gemalen emmental'], frais:['Fromage ail et fines herbes','Kruidenkaas met look'], parmesan:['Parmesan','Parmezaan'], chevre:['Chèvre','Geitenkaas'],
   salade:['Salade','Sla'], tomate:['Tomate','Tomaat'], oignon:['Oignon rouge','Rode ui'], confit:['Oignons cuits','Gebakken uien'], cornichon:['Cornichons','Augurken'], frits:['Oignons frits','Crispy uitjes'],
   jalapeno:['Jalapeños (ça pique)','Jalapeños (pikant)'], champignon:['Champignons','Champignons'], roquette:['Roquette','Rucola'], ciboulette:['Ciboulette','Bieslook'], noix:['Noix','Walnoten'], miel:['Miel','Honing'],
   ketchup:['Ketchup','Ketchup'], mayo:['Mayonnaise','Mayonaise'], dijon:['Moutarde de Dijon','Dijonmosterd'], douce:['Moutarde douce','Zachte mosterd'], andalouse:['Andalouse','Andalouse'],
