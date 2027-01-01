@@ -1,8 +1,8 @@
 # Diner-Noel
 
-Menu burgers à scanner pour le dîner de Noël (16 personnes). Site statique, sans installation.
+Menus burgers et crêpes salées à scanner pour le dîner de Noël (16 personnes). Site statique, sans installation.
 
-- `index.html` : le menu des invités, avec le burger à composer et le ticket à montrer au chef
+- `index.html` : les deux menus (`#burgers` et `#crepes`), la composition libre et le ticket à montrer au chef
 - `courses.html` : la liste de courses à cocher
 - `affiche.html` : l'affiche A4 avec le QR code, à imprimer
 
@@ -13,5 +13,5 @@ Adresse du menu : https://max-go86.github.io/Diner-Noel/ (c'est celle du QR code
 
 ## Modifier
 
-Les burgers et ingrédients sont dans `index.html`, entre les repères « À MODIFIER ICI » et « Fin de la partie à modifier ».
+Les recettes et ingrédients sont dans `index.html`, entre les repères « À MODIFIER ICI » et « Fin de la partie à modifier ».
 Les courses sont dans la variable `COURSES` de `courses.html`.

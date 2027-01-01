@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Diner de Noël : le menu burgers</title>
+<title>Diner de Noël : burgers et crêpes salées</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
 <link rel="stylesheet" href="style.css">
 <style>
 header{background:var(--cerise);color:#fff}
 .hero{max-width:66rem;margin:auto;padding:2.5rem 1.25rem 2rem;display:grid;gap:1.5rem;align-items:center}
 h1{font-size:clamp(3.2rem,15vw,6.5rem);line-height:.95}
-.hero p{font-size:1.15rem;max-width:32ch;margin:1rem 0 1.4rem}
-.hero .btn{background:var(--moutarde);color:var(--sapin);display:inline-flex;align-items:center;text-decoration:none}
+.hero p{font-size:1.15rem;max-width:32ch;margin:1rem 0 0}
 .hero svg{width:min(100%,20rem);justify-self:center}
 .cartes{display:grid;gap:1rem;margin-top:1.25rem}
 .carte{background:#fff;border-radius:18px;padding:1.1rem;display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem 1.1rem;align-items:center}
@@ -35,9 +34,12 @@ legend{font-weight:700;padding:0;margin-bottom:.5rem}
 .nom input{display:block;width:100%;margin-top:.5rem;min-height:48px;padding:.5rem 1rem;border:0;border-radius:12px;font:600 1rem Figtree,system-ui,sans-serif;color:var(--sapin);background:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
 .atelier .clair{color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.reste{display:grid;gap:1.75rem 2.5rem;margin-top:1.25rem}
-.reste ul{list-style:none;padding:0;margin:.6rem 0 0}
-.reste li{padding:.55rem 0;border-top:1.5px solid #10362d30}
+.onglets{position:sticky;top:0;z-index:2;background:var(--menthe);padding:.9rem 1.25rem}
+.onglets div{max-width:34rem;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#fff;border-radius:999px;padding:.35rem}
+.onglets button{font:700 1.05rem Figtree,system-ui,sans-serif;min-height:48px;border:0;border-radius:999px;background:none;color:var(--sapin);cursor:pointer}
+.onglets [aria-pressed=true]{background:var(--cerise);color:#fff}
+main{padding-top:1.5rem}
+section{scroll-margin-top:5.5rem}
 dialog{border:0;padding:0;background:#fff;color:var(--sapin);width:min(92vw,24rem);border-radius:6px;max-height:94vh}
 dialog::backdrop{background:#0a211cd9}
 .ticket{padding:1.5rem;text-align:center}
@@ -49,7 +51,7 @@ dialog::backdrop{background:#0a211cd9}
 footer{text-align:center;padding:1.5rem}
 @media(min-width:44rem){
  .hero{grid-template-columns:1.2fr 1fr;padding-block:3.5rem}
- .cartes,.reste{grid-template-columns:1fr 1fr}
+ .cartes{grid-template-columns:1fr 1fr}
  .atelier{grid-template-columns:1fr 1.3fr;padding:2.25rem;align-items:center}
 }
 </style>
@@ -59,23 +61,25 @@ footer{text-align:center;padding:1.5rem}
   <div class="hero">
     <div>
       <h1>Diner de Noël</h1>
-      <p>Choisis ton burger, montre ton ticket au chef, et file à la plancha.</p>
-      <a class="btn" href="#burgers">Voir les burgers</a>
+      <p>Choisis ton burger ou ta crêpe, crée ton ticket et montre-le au chef.</p>
     </div>
     <div id="hero" aria-hidden="true"></div>
   </div>
   <div class="damier"></div>
 </header>
+<nav class="onglets" aria-label="Choix du menu"><div>
+  <button data-menu="burger">Burgers</button><button data-menu="crepe">Crêpes salées</button>
+</div></nav>
 <main>
-  <section id="burgers">
-    <h2>Les burgers</h2>
+  <section id="menu">
+    <h2 id="titre"></h2>
     <div class="cartes" id="cartes"></div>
   </section>
 
   <section class="atelier" id="atelier">
-    <div class="apercu" id="apercu" role="img" aria-label="Aperçu de ton burger"></div>
+    <div class="apercu" id="apercu" role="img" aria-label="Aperçu de ta composition"></div>
     <form id="form">
-      <h2>Compose le tien</h2>
+      <h2 id="compose"></h2>
       <div id="groupes"></div>
       <label class="nom">Ton prénom
         <input id="prenom" maxlength="20" autocomplete="given-name" required>
@@ -87,46 +91,48 @@ footer{text-align:center;padding:1.5rem}
     </form>
   </section>
 
-  <section>
-    <h2>Et à côté du burger</h2>
-    <div class="reste">
-      <div><h3>À l'apéro</h3><ul>
-        <li>Tomates crevettes</li><li>Lumpia et scampi frits</li><li>Focaccia</li><li>Quiches</li><li>Petits akouskis</li></ul></div>
-      <div><h3>Au four et au gourmet</h3><ul>
-        <li>Camemberts feuilletés au miel</li><li>Fromage à raclette, à faire fondre soi-même</li></ul></div>
-      <div><h3>Crêpes salées</h3><ul>
-        <li>Lard et fromage fondu</li><li>Saumon, fromage frais et citron</li></ul></div>
-      <div><h3>Crêpes sucrées</h3><ul>
-        <li>Sucre et citron</li><li>Pâte à tartiner</li><li>Confiture</li></ul></div>
-    </div>
-  </section>
 </main>
 <footer>Une allergie ? Dis-le au chef avant de commander.</footer>
 <dialog id="dialog" aria-labelledby="t-nom"><div class="ticket">
-  <p>Ticket pour le chef</p><h2 id="t-nom"></h2><div id="t-burger"></div><ul id="t-liste"></ul>
-  <p>Montre cet écran à la plancha.</p>
+  <p>Ticket pour le chef</p><h2 id="t-nom"></h2><div id="t-plat"></div><ul id="t-liste"></ul>
+  <p>Montre cet écran au chef.</p>
   <button class="btn" id="fermer">Fermer</button>
 </div></dialog>
 
 <script>
-/* ---- À MODIFIER ICI : ingrédients et burgers ---- */
+/* ---- À MODIFIER ICI : ingrédients et recettes ---- */
 const INGREDIENTS = {
-  steak:'Steak haché', lard:'Lard grillé',
-  cheddar:'Cheddar', raclette:'Raclette',
+  steak:'Steak haché', lard:'Lard grillé', jambon:'Jambon', saumon:'Saumon', oeuf:'Œuf',
+  cheddar:'Cheddar', raclette:'Raclette', emmental:'Emmental râpé', frais:'Fromage frais',
   salade:'Salade', tomate:'Tomate', oignon:'Oignon rouge', cornichon:'Cornichons', frits:'Oignons frits',
+  ciboulette:'Ciboulette', citron:'Citron',
   traineau:'Sauce du Traîneau', bbq:'Barbecue', mayo:'Mayonnaise', ketchup:'Ketchup', moutarde:'Moutarde'
 };
-const GROUPES = [
-  ['Viande',['steak','lard']], ['Fromage',['cheddar','raclette']],
-  ['Garniture',['salade','tomate','oignon','cornichon','frits']],
-  ['Sauce',['traineau','bbq','mayo','ketchup','moutarde']]
-];
-const BURGERS = [
-  {nom:'Le Père Noël', texte:'Le classique : cheddar, salade, tomate, cornichons et sauce du Traîneau (mayo, ketchup, cornichons hachés).', avec:['steak','cheddar','salade','tomate','cornichon','traineau']},
-  {nom:'Le Renne Fumé', texte:'Cheddar, lard grillé, oignons frits croustillants et sauce barbecue.', avec:['steak','lard','cheddar','frits','bbq']},
-  {nom:'Le Chalet', texte:'Raclette fondue, oignon rouge, cornichons, mayonnaise et moutarde.', avec:['steak','raclette','oignon','cornichon','mayo','moutarde']},
-  {nom:'Le Petit Lutin', texte:'Pour les enfants : steak bien cuit, cheddar et ketchup. Rien de vert.', avec:['steak','cheddar','ketchup']}
-];
+const MENUS = {
+  burger:{
+    titre:'Les burgers', compose:'Compose le tien', prendre:'Je prends celui-là', libre:'Burger sur mesure',
+    groupes:[
+      ['Viande',['steak','lard']], ['Fromage',['cheddar','raclette']],
+      ['Garniture',['salade','tomate','oignon','cornichon','frits']],
+      ['Sauce',['traineau','bbq','mayo','ketchup','moutarde']]],
+    recettes:[
+      {nom:'Le Père Noël', texte:'Le classique : cheddar, salade, tomate, cornichons et sauce du Traîneau (mayo, ketchup, cornichons hachés).', avec:['steak','cheddar','salade','tomate','cornichon','traineau']},
+      {nom:'Le Renne Fumé', texte:'Cheddar, lard grillé, oignons frits croustillants et sauce barbecue.', avec:['steak','lard','cheddar','frits','bbq']},
+      {nom:'Le Chalet', texte:'Raclette fondue, oignon rouge, cornichons, mayonnaise et moutarde.', avec:['steak','raclette','oignon','cornichon','mayo','moutarde']},
+      {nom:'Le Petit Lutin', texte:'Steak bien cuit, cheddar et ketchup. Rien de vert.', avec:['steak','cheddar','ketchup']}]
+  },
+  crepe:{
+    titre:'Les crêpes salées', compose:'Compose la tienne', prendre:'Je prends celle-là', libre:'Crêpe sur mesure',
+    groupes:[
+      ['Base',['jambon','lard','saumon','oeuf']], ['Fromage',['emmental','raclette','frais']],
+      ['Garniture',['tomate','oignon','frits','ciboulette','citron']]],
+    recettes:[
+      {nom:'La Petite Étoile', texte:'Jambon et emmental fondu. Simple et efficace.', avec:['jambon','emmental']},
+      {nom:'La Bûcheronne', texte:'Lard grillé, œuf et emmental fondu.', avec:['lard','oeuf','emmental']},
+      {nom:'La Banquise', texte:'Saumon, fromage frais, ciboulette et citron.', avec:['saumon','frais','ciboulette','citron']},
+      {nom:'L’Avalanche', texte:'Raclette fondue, lard grillé et oignons frits croustillants.', avec:['raclette','lard','frits']}]
+  }
+};
 /* ---- Fin de la partie à modifier ---- */
 
 const $ = id => document.getElementById(id);
@@ -145,7 +151,7 @@ const COUCHES = {
   frits:[11, y=>rep(13,i=>`<rect x="${20+i*12.3}" y="${y+(i%3)*2}" width="14" height="7" rx="3" fill="${i%2?'#c9812a':'#e2a548'}" transform="rotate(${i%2?22:-18} ${27+i*12.3} ${y+5})"/>`)],
   traineau:coulis('#ee9c76'), bbq:coulis('#54190f'), ketchup:coulis('#c9201d')
 };
-function dessine(avec){
+function dessineBurger(avec){
   const cles = Object.keys(COUCHES).filter(k=>avec.includes(k));
   const h = 54 + 27 + cles.reduce((s,k)=>s+COUCHES[k][0]+1,0);
   let y = h - 27, s = `<rect x="18" y="${y}" width="164" height="25" rx="11" fill="#d98f3d"/>`;
@@ -155,41 +161,88 @@ function dessine(avec){
   return `<svg viewBox="0 0 200 ${h}" aria-hidden="true">${s}</svg>`;
 }
 
-$('hero').innerHTML = dessine(['steak','lard','cheddar','salade','tomate','frits','bbq']);
-$('cartes').innerHTML = BURGERS.map((b,i)=>`<article class="carte">${dessine(b.avec)}<div><h3>${b.nom}</h3><p>${b.texte}</p></div><button class="btn" data-i="${i}" aria-label="Je prends ${b.nom}">Je prends celui-là</button></article>`).join('');
-$('groupes').innerHTML = GROUPES.map(([t,l])=>`<fieldset><legend>${t}</legend><div class="choix">${l.map(k=>`<label><input type="checkbox" value="${k}"><span>${INGREDIENTS[k]}</span></label>`).join('')}</div></fieldset>`).join('');
+// Crêpe vue de dessus, bords repliés ; chaque ingrédient est posé à des endroits fixes
+const pose = (pts,f) => pts.map(([x,y,a=0])=>`<g transform="translate(${x} ${y}) rotate(${a})">${f}</g>`).join('');
+const nappe = c => `<path fill="${c}" d="M58 66q20-12 42-6 24-8 42 6 10 18 2 36 6 22-6 38-20 10-40 4-22 8-38-4-12-18-4-36-6-20 2-38z"/>`;
+const SUR_CREPE = {
+  raclette:nappe('#f7dc86'),
+  emmental:nappe('#ffd766')+pose([[72,80,20],[104,72,-30],[130,92,40],[74,116,-20],[112,128,15],[132,122,70],[96,100,-50]],'<rect x="-9" y="-2" width="18" height="4" rx="2" fill="#fff0b8"/>'),
+  jambon:pose([[76,82,-15],[124,86,20],[82,124,25],[126,126,-20]],'<path d="M-20-8q20-12 40 0 4 10-2 18-18 8-36 0-6-8-2-18z" fill="#f2a0a0"/><path d="M-12 0q12-6 24 0" fill="none" stroke="#fbd0cc" stroke-width="3"/>'),
+  saumon:pose([[78,80,10],[116,76,-25],[134,106,30],[74,112,-10],[104,112,40],[118,138,5],[84,140,-30]],'<rect x="-10" y="-9" width="20" height="18" rx="4" fill="#f58a5e"/><path d="M-7-3q7 4 14 0M-7 4q7 4 14 0" fill="none" stroke="#ffc9ad" stroke-width="2"/>'),
+  lard:pose([[80,86,-20],[122,92,25],[92,128,10]],'<path d="M-22 0q11-9 22 0t22 0" fill="none" stroke="#b8402f" stroke-width="11" stroke-linecap="round"/><path d="M-21 0q11-9 22 0t21 0" fill="none" stroke="#f4b9a0" stroke-width="3"/>'),
+  oeuf:'<path d="M78 82q24-16 42 0 16 16 4 34-20 18-42 6-18-20-4-40z" fill="#fff"/><circle cx="101" cy="101" r="12" fill="#f6a21b"/><circle cx="97" cy="97" r="3.5" fill="#ffd27a"/>',
+  tomate:pose([[70,98],[132,78],[110,140]],'<circle r="12" fill="#dd3b2c"/><circle r="8" fill="#f0705c"/><path d="M0-8V8M-8 0H8" stroke="#dd3b2c" stroke-width="3"/>'),
+  frais:pose([[92,92],[124,112],[84,122],[112,84]],'<path d="M-11 2q-2-10 8-10 12-2 13 8-2 9-11 8-9 1-10-6z" fill="#fff"/><path d="M-5 0q4-5 9-1" fill="none" stroke="#d9dfe4" stroke-width="2"/>'),
+  oignon:pose([[88,74],[134,128],[70,126]],'<circle r="9" fill="none" stroke="#9a4a86" stroke-width="3"/><circle r="5" fill="none" stroke="#d9a3cd" stroke-width="2"/>'),
+  frits:pose([[72,76,20],[92,102,-30],[118,80,50],[134,100,-15],[106,126,25],[80,136,-50],[126,138,10],[100,84,-10]],'<rect x="-8" y="-3.5" width="16" height="7" rx="3" fill="#b8701d"/><rect x="-6" y="-2.5" width="11" height="3" rx="1.5" fill="#e2a548"/>'),
+  ciboulette:pose([[80,94,30],[108,98,-40],[128,84,60],[94,134,-20],[122,126,20],[70,108,80],[104,72,10]],'<rect x="-7" y="-1.7" width="14" height="3.4" rx="1.7" fill="#3f8a34"/>'),
+  citron:pose([[136,136,-20]],'<circle r="16" fill="#f4cf2e"/><circle r="12.5" fill="#fff6c4"/><path d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5" stroke="#f4cf2e" stroke-width="3"/>')
+};
+function dessineCrepe(avec){
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#e9b765"/><circle cx="100" cy="100" r="84" fill="#f5d08a"/>`
+    + Object.keys(SUR_CREPE).filter(k=>avec.includes(k)).map(k=>SUR_CREPE[k]).join('')
+    + `<path fill="#eec075" d="M29 42A92 92 0 0 1 171 42Q100 58 29 42zM29 158A92 92 0 0 0 171 158Q100 142 29 158zM42 29A92 92 0 0 0 42 171Q58 100 42 29zM158 29A92 92 0 0 1 158 171Q142 100 158 29z"/>`
+    + pose([[70,28],[128,30],[100,20],[72,172],[126,170],[24,84],[28,122],[176,92],[170,124]],'<ellipse rx="6" ry="4" fill="#c98a3a" opacity=".65"/>') + '</svg>';
+}
+const DESSIN = {burger:dessineBurger, crepe:dessineCrepe};
 
-const cases = [...document.querySelectorAll('#groupes input')];
-const choisis = () => cases.filter(c=>c.checked).map(c=>c.value);
-const maj = () => { $('apercu').innerHTML = dessine(choisis()); };
-const regle = avec => { cases.forEach(c=>c.checked=avec.includes(c.value)); maj(); };
-const memeListe = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
+$('hero').innerHTML = dessineBurger(['steak','lard','cheddar','salade','tomate','frits','bbq']);
+const memoire = {
+  lis(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  ecris(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const CLE = {burger:'ticket', crepe:'ticket-crepe'};
+const tickets = {}, compos = {};
+for (const m in MENUS){
+  const permis = MENUS[m].groupes.flatMap(g=>g[1]), t = memoire.lis(CLE[m]);
+  if (t && typeof t.nom==='string' && Array.isArray(t.avec)) tickets[m] = {nom:t.nom, avec:t.avec.filter(k=>permis.includes(k))};
+  compos[m] = (tickets[m] || MENUS[m].recettes[0]).avec;
+}
+$('prenom').value = (tickets.burger || tickets.crepe || {nom:''}).nom;
+
+let menu;
+const choisis = () => [...document.querySelectorAll('#groupes input:checked')].map(c=>c.value);
+const maj = () => { compos[menu] = choisis(); $('apercu').innerHTML = DESSIN[menu](compos[menu]); };
+function regle(avec){ document.querySelectorAll('#groupes input').forEach(c=>c.checked=avec.includes(c.value)); maj(); }
+function ouvre(m){
+  menu = m; const M = MENUS[m];
+  document.querySelectorAll('.onglets button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.menu===m));
+  $('titre').textContent = M.titre; $('compose').textContent = M.compose;
+  $('cartes').innerHTML = M.recettes.map((b,i)=>`<article class="carte">${DESSIN[m](b.avec)}<div><h3>${b.nom}</h3><p>${b.texte}</p></div><button class="btn" data-i="${i}" aria-label="${M.prendre} : ${b.nom}">${M.prendre}</button></article>`).join('');
+  $('groupes').innerHTML = M.groupes.map(([t,l])=>`<fieldset><legend>${t}</legend><div class="choix">${l.map(k=>`<label><input type="checkbox" value="${k}"><span>${INGREDIENTS[k]}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('revoir').hidden = !tickets[m];
+  regle(compos[m]);
+}
+document.querySelector('.onglets').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  ouvre(b.dataset.menu); history.replaceState(null,'', menu==='crepe' ? '#crepes' : '#burgers');
+  $('menu').scrollIntoView();
+});
 $('groupes').addEventListener('change', maj);
 $('cartes').addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
-  regle(BURGERS[b.dataset.i].avec); $('atelier').scrollIntoView();
+  regle(MENUS[menu].recettes[b.dataset.i].avec); $('atelier').scrollIntoView();
 });
 
-let ticket = null;
-try { ticket = JSON.parse(localStorage.getItem('ticket')); } catch {}
+const memeListe = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
 function montre(){
-  const b = BURGERS.find(b=>memeListe(b.avec,ticket.avec));
-  $('t-nom').textContent = ticket.nom;
-  $('t-burger').innerHTML = dessine(ticket.avec) + `<h3 style="margin-top:.75rem">${b?b.nom:'Burger sur mesure'}</h3>`;
-  $('t-liste').innerHTML = (ticket.avec.includes('steak')?'':'<li>SANS STEAK</li>') + ticket.avec.map(k=>`<li>${INGREDIENTS[k]}</li>`).join('');
+  const t = tickets[menu], M = MENUS[menu], b = M.recettes.find(b=>memeListe(b.avec,t.avec));
+  $('t-nom').textContent = t.nom;
+  $('t-plat').innerHTML = DESSIN[menu](t.avec) + `<h3 style="margin-top:.75rem">${b?b.nom:M.libre}</h3>`;
+  const lignes = t.avec.map(k=>INGREDIENTS[k]);
+  if (menu==='burger' && !t.avec.includes('steak')) lignes.unshift('SANS STEAK');
+  $('t-liste').innerHTML = (lignes.length ? lignes : ['Nature']).map(l=>`<li>${l}</li>`).join('');
   $('dialog').showModal();
 }
 $('form').addEventListener('submit', e=>{
   e.preventDefault();
   const nom = $('prenom').value.trim(); if(!nom){ $('prenom').value=''; $('prenom').reportValidity(); return; }
-  ticket = {nom, avec:choisis()};
-  try { localStorage.setItem('ticket', JSON.stringify(ticket)); } catch {}
+  tickets[menu] = {nom, avec:choisis()}; memoire.ecris(CLE[menu], tickets[menu]);
   $('revoir').hidden = false; montre();
 });
 $('revoir').onclick = montre;
 $('fermer').onclick = () => $('dialog').close();
-if (ticket && Array.isArray(ticket.avec)) { ticket.avec = ticket.avec.filter(k=>INGREDIENTS[k]); $('revoir').hidden=false; $('prenom').value=ticket.nom; regle(ticket.avec); }
-else { ticket = null; regle(BURGERS[0].avec); }
+ouvre(location.hash==='#crepes' ? 'crepe' : 'burger');
 </script>
 </body>
 </html>
