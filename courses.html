@@ -15,6 +15,13 @@ ul{list-style:none;padding:0;margin:.5rem 0 0}
 #liste label{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.75rem;align-items:center;min-height:52px;padding:.5rem 0;border-top:1.5px solid #10362d30;cursor:pointer}
 #liste input{width:1.5rem;height:1.5rem;accent-color:var(--cerise);margin:0}
 small{display:block;font-size:.9rem}
+.perso{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem}
+.perso span{overflow-wrap:anywhere}
+.perso button{font:700 1rem Figtree,system-ui,sans-serif;min-height:44px;border:0;background:none;color:var(--cerise);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#ajout{margin-top:1.75rem}
+#ajout label{font-weight:800}
+#ajout div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;margin-top:.5rem}
+#ajout input{min-height:52px;min-width:0;padding:.5rem 1rem;border:2px solid var(--sapin);border-radius:14px;font:600 1.05rem Figtree,system-ui,sans-serif;color:var(--sapin);background:#fff}
 .q{font-weight:700;text-align:right}
 :checked~*{text-decoration:line-through;opacity:.6}
 .bloc{margin-top:3rem;background:var(--menthe-clair);border-radius:18px;padding:1.5rem 1.25rem}
@@ -30,6 +37,10 @@ small{display:block;font-size:.9rem}
   <p>Pour 16 personnes : 10 adultes et 6 enfants.</p>
   <p id="compte" aria-live="polite"></p>
   <div id="liste"></div>
+  <form id="ajout">
+    <label for="article">Ajouter un article</label>
+    <div><input id="article" maxlength="60" autocomplete="off" required><button class="btn">Ajouter</button></div>
+  </form>
   <div class="bloc"><h2>Pâte à crêpes</h2><ul>
     <li><b>Salée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 1 c. à café de sel.</li>
     <li><b>Sucrée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 50 g de sucre.</li>
@@ -97,16 +108,29 @@ const COURSES = {
     ['Huile pour la plancha, sel, poivre','',''],
     ['Serviettes et papier cuisson','','']]
 };
-let faits = [];
-try { faits = JSON.parse(localStorage.getItem('courses')) || []; } catch {}
+const lis = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
+const ecris = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const echappe = s => s.replace(/[&<>"']/g, c=>`&#${c.charCodeAt(0)};`);
+let faits = lis('courses'), perso = lis('courses-perso');
 const liste = document.getElementById('liste');
-liste.innerHTML = Object.entries(COURSES).map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([a,q,n])=>`<li><label><input type="checkbox" value="${a}"${faits.includes(a)?' checked':''}><span>${a}${n?`<small>${n}</small>`:''}</span><span class="q">${q}</span></label></li>`).join('')}</ul>`).join('');
+const ligne = (a,q,n,brut=a) => `<label><input type="checkbox" value="${a}"${faits.includes(brut)?' checked':''}><span>${a}${n?`<small>${n}</small>`:''}</span><span class="q">${q}</span></label>`;
+function dessine(){
+  liste.innerHTML = Object.entries(COURSES).map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${ligne(...x)}</li>`).join('')}</ul>`).join('')
+    + (perso.length ? `<h3>Mes ajouts</h3><ul>${perso.map((a,i)=>`<li class="perso">${ligne(echappe(a),'','',a)}<button type="button" data-retire="${i}">Retirer</button></li>`).join('')}</ul>` : '');
+  maj();
+}
 function maj(){
   const c=[...liste.querySelectorAll('input')], ok=c.filter(x=>x.checked);
   document.getElementById('compte').textContent = ok.length===c.length ? 'Tout est coché, bon réveillon !' : `${ok.length} sur ${c.length} dans le panier`;
-  try { localStorage.setItem('courses', JSON.stringify(ok.map(x=>x.value))); } catch {}
+  faits = ok.map(x=>x.value); ecris('courses', faits);
 }
-liste.addEventListener('change', maj); maj();
+liste.addEventListener('change', maj);
+liste.addEventListener('click', e=>{ const i = e.target.dataset.retire; if (i===undefined) return; perso.splice(i,1); ecris('courses-perso', perso); dessine(); });
+document.getElementById('ajout').addEventListener('submit', e=>{
+  e.preventDefault(); const c = document.getElementById('article'), a = c.value.trim(); c.value = '';
+  if (a && !perso.includes(a)) { perso.push(a); ecris('courses-perso', perso); dessine(); }
+});
+dessine();
 </script>
 </body>
 </html>
