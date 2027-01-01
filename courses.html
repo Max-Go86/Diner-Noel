@@ -34,6 +34,11 @@ small{display:block;font-size:.9rem}
     <li><b>Salée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 1 c. à café de sel.</li>
     <li><b>Sucrée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 50 g de sucre.</li>
     <li>À préparer la veille ou le matin, au frigo. Il te reste 500 g de farine en réserve.</li></ul></div>
+  <div class="bloc"><h2>À préparer d'avance</h2><ul>
+    <li><b>Sauce du Traîneau</b> : 6 c. à soupe de mayo, 2 de ketchup, 2 de cornichons hachés.</li>
+    <li><b>Pommes caramélisées</b> : en dés à la poêle avec 30 g de beurre et 3 c. à soupe de sucre, 10 min.</li>
+    <li><b>Beurre d'orange</b> : 80 g de beurre mou, 60 g de sucre, le zeste d'une orange et un peu de jus. À faire fondre sur la crêpe chaude.</li>
+    <li><b>L'Oklahoma Express</b> : une boule de haché sur la plancha très chaude, une poignée d'oignon en lamelles très fines dessus, puis écrase fort. Retourne quand les bords brunissent et cuis à cœur.</li></ul></div>
   <div class="bloc"><h2>Déjà à la maison</h2><ul>
     <li>16 petits pains, 18 hamburgers, 1 kg de haché</li>
     <li>Cornichons, sauce barbecue, mayonnaise</li>
@@ -45,36 +50,55 @@ small{display:block;font-size:.9rem}
 /* [article, quantité, pourquoi] */
 const COURSES = {
   'Pour les burgers':[
-    ['Oignons frits','200 g','Presque plus en stock'],
+    ['Bacon en tranches','400 g','Plus de stock, et 4 burgers en contiennent'],
     ['Cheddar en tranches','20 tranches','1 par burger, avec un peu de marge'],
+    ['Fromage de Herve doux','1 petit','Burger Le Liégeois'],
+    ['Oignons frits','200 g','Presque plus en stock'],
+    ['Jalapeños en rondelles','1 bocal','Burger Le Dragon des Neiges'],
+    ['Ananas en tranches','1 boîte','Burger Père Noël à Hawaï'],
+    ['Sirop de Liège','1 pot','Burger Le Liégeois'],
     ['Salade iceberg ou batavia','1',''],
-    ['Tomates rondes','4',''],
-    ['Oignons rouges','2',''],
-    ['Ketchup','1 flacon','Pour les enfants et la sauce du Traîneau'],
-    ['Moutarde','1 pot','Si tu n\'en as plus'],
-    ['Bacon en tranches','300 g','Plus de stock. Environ 2 tranches par burger qui en contient'],
-    ['Jalapeños en rondelles','1 bocal','Burger Le Dragon des Neiges']],
-  'Pour le gourmet et le four':[
-    ['Fromage à raclette en tranches','1 kg','Gourmet, burger Le Chalet Raclette et crêpe L’Avalanche'],
-    ['Pâtes feuilletées','4','1 par camembert, 2 pour le feuilleté mozzarella'],
-    ['Miel','1 petit pot','Sur les camemberts']],
-  'Pour les crêpes':[
-    ['Œufs','24','12 pour les pâtes, 1 pour dorer les feuilletés, le reste pour garnir les crêpes'],
-    ['Lait demi-écrémé','2 L',''],
-    ['Beurre','250 g','Pâtes et cuisson'],
+    ['Tomates rondes','4','Burgers et crêpes'],
+    ['Oignons rouges','3','Burger L’Oklahoma Express et crêpes'],
+    ['Ketchup','1 flacon','Le Petit Lutin et la sauce du Traîneau'],
+    ['Moutarde','1 pot','Si tu n\'en as plus']],
+  'Pour les burgers, les crêpes et le gourmet':[
+    ['Fromage à raclette en tranches','1 kg',''],
+    ['Confit d’oignons','1 pot','Le Chalet Raclette et L’Avalanche'],
+    ['Fromage frais','300 g','La Banquise et Le Dragon des Neiges'],
+    ['Miel','1 pot','Le Traîneau Doré et les camemberts']],
+  'Pour les crêpes salées':[
     ['Emmental râpé','200 g','En plus des 225 g que tu as'],
-    ['Parmesan','100 g','En copeaux, crêpe L’Étoile du Sud'],
-    ['Roquette','1 sachet','Crêpe L’Étoile du Sud'],
-    ['Fromage frais','300 g','Crêpes au saumon'],
-    ['Citrons','5','Huîtres, saumon, crevettes et crêpes au sucre'],
-    ['Sucre','500 g',''],
+    ['Champignons','250 g','La Forêt Enneigée'],
+    ['Bûche de chèvre','1','Le Traîneau Doré'],
+    ['Cerneaux de noix','100 g','Le Traîneau Doré'],
+    ['Parmesan','100 g','En copeaux, L’Étoile du Sud'],
+    ['Roquette','1 sachet','']],
+  'Pour les crêpes sucrées':[
+    ['Bananes','6',''],
+    ['Pommes','4','À caraméliser'],
+    ['Poires au sirop','1 boîte','La Belle des Neiges'],
+    ['Oranges','4','La Suzette Givrée'],
     ['Pâte à tartiner','1 pot',''],
-    ['Confiture','1 pot','']],
+    ['Chocolat noir','200 g','À faire fondre'],
+    ['Caramel beurre salé','1 pot',''],
+    ['Confiture','1 pot',''],
+    ['Spéculoos','1 paquet','À écraser'],
+    ['Cannelle','1 petit pot','Si tu n\'en as plus'],
+    ['Chantilly','2 bombes',''],
+    ['Glace vanille','1 L','']],
+  'Pour les pâtes à crêpes et les feuilletés':[
+    ['Œufs','24','12 pour les pâtes, 1 pour dorer, le reste pour La Petite Étoile'],
+    ['Lait demi-écrémé','2 L',''],
+    ['Beurre','500 g','Pâtes, cuisson, pommes et beurre d’orange'],
+    ['Sucre','1 kg',''],
+    ['Pâtes feuilletées','4','1 par camembert, 2 pour le feuilleté mozzarella']],
   'Pour l\'apéro':[
     ['Chips','4 grands paquets',''],
     ['Échalotes et vinaigre de vin rouge','2 et 1','Pour les huîtres'],
     ['Petites tomates à farcir, type cocktail','16 à 20','Environ 10 g de crevettes dans chacune'],
-    ['Ciboulette','1 botte','Tomates crevettes et crêpes au saumon'],
+    ['Citrons','5','Huîtres, crevettes, saumon et crêpes au sucre'],
+    ['Ciboulette','2 bottes','Tomates crevettes et crêpes salées'],
     ['Carottes et concombre','4 et 1','Crudités, surtout pour les enfants']],
   'À vérifier dans les placards':[
     ['Boissons adultes et enfants','',''],
