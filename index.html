@@ -71,8 +71,22 @@ dialog::backdrop{background:#0a211cd9}
 .btn:disabled{opacity:.6;cursor:default}
 .suivi{position:fixed;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:min(92vw,30rem);min-height:54px;padding:.6rem 1.2rem;border:0;border-radius:999px;background:var(--sapin);color:#fff;font:700 1rem/1.2 Figtree,system-ui,sans-serif;box-shadow:0 4px 18px #10362d66;cursor:pointer}
 .suivi[hidden]{display:none}
+.suivi{border-radius:20px;padding:.8rem 1.1rem;text-align:left}
+.suivi b{display:block;font-size:1.1rem;margin:.1rem 0 .5rem}
+.suivi .voir{float:right;text-decoration:underline;text-underline-offset:3px}
+.suivi.accepte{animation:accepte .5s ease 3}
+@keyframes accepte{50%{transform:translateX(-50%) scale(1.04)}}
+.pas{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;font-size:.85rem;font-weight:700;line-height:1.15;text-align:center}
+.pas span{border-top:7px solid #10362d2e;padding-top:.35rem;opacity:.75}
+.pas .fait{border-color:var(--cerise);opacity:1}
+.pas .fait::before{content:"✓ "}
+#liste .pas{grid-column:1/-1}
+#liste .prete .pas .fait{border-color:var(--sapin)}
+.suivi .pas span{border-color:#ffffff40}
+.suivi .pas .fait{border-color:var(--moutarde)}
+.suivi.pret .pas span{border-color:var(--sapin)}
 .suivi.pret{background:var(--moutarde);color:var(--sapin);font-size:1.1rem}
-footer{text-align:center;padding:1rem 1.5rem 6rem}
+footer{text-align:center;padding:1rem 1.5rem 10rem}
 @media(max-width:55.99rem){#texte{max-height:8.7rem;overflow-y:auto}}
 @media(max-height:33rem){.scene{position:static}}
 @media(min-width:56rem) and (min-height:40rem){
@@ -146,7 +160,8 @@ const TEXTES = {
   commandes:['Mes commandes','Mijn bestellingen'], encore:['Commander autre chose','Nog iets bestellen'],
   garde:['Garde cette page ouverte : elle sonne quand c’est prêt.','Laat deze pagina open: je hoort een geluid als het klaar is.'],
   annuler:['Annuler','Annuleren'], confirmer:['Oui, annuler','Ja, annuleren'],
-  recue:['Reçue par le chef','Ontvangen door de chef'], preparation:['En préparation','Wordt klaargemaakt'], prete:['C’est prêt !','Klaar!'], servie:['Servie, bon appétit !','Geserveerd, smakelijk!'], annulee:['Annulée','Geannuleerd'],
+  recue:['Envoyée, le chef va la voir','Verstuurd, de chef bekijkt het zo'], preparation:['Acceptée ! Le chef la prépare','Aanvaard! De chef maakt het klaar'], prete:['C’est prêt !','Klaar!'], servie:['Servie, bon appétit !','Geserveerd, smakelijk!'], annulee:['Annulée','Geannuleerd'],
+  pas1:['Envoyée','Verstuurd'], pas2:['En préparation','In de maak'], pas3:['Prête','Klaar'], voir:['Voir','Bekijk'],
   avant:['avant toi','voor jou'], venir:['Viens chercher ta commande auprès du chef.','Haal je bestelling op bij de chef.'], nature:['Nature','Zonder beleg'],
   page:['Diner de Noël : burgers et crêpes','Kerstdiner: burgers en pannenkoeken']
 };
@@ -181,37 +196,54 @@ const uuid = () => { const o = crypto.getRandomValues(new Uint8Array(16)); o[6]=
 let commandes = memoire.lis('commandes'); if (!Array.isArray(commandes)) commandes = [];
 const actives = () => commandes.filter(c=>['recue','preparation','prete'].includes(c.statut));
 let aConfirmer = null, essai = null;
+const pas = s => { const n = ['recue','preparation','prete'].indexOf(s); return n<0 ? '' : `<span class="pas" aria-hidden="true">${['pas1','pas2','pas3'].map((k,i)=>`<span${i<=n?' class="fait"':''}>${tr(TEXTES[k])}</span>`).join('')}</span>`; };
 function affiche(){
   const a = actives(), prete = a.filter(c=>c.statut==='prete');
   $('suivi').hidden = !a.length; $('suivi').classList.toggle('pret', prete.length>0);
-  const c = prete[0] || a[a.length-1];
-  $('suivi').textContent = c ? `${c.nom} · ${tr(TEXTES[c.plat])} · ${tr(TEXTES[c.statut])}` + (a.length>1 ? ` (+${a.length-1})` : '') : '';
+  const c = prete[0] || a.find(c=>c.statut==='preparation') || a[a.length-1];
+  $('suivi').innerHTML = c ? `<span class="voir">${tr(TEXTES.voir)}</span><span class="qui-suivi"></span>${a.length>1?` (+${a.length-1})`:''}<b>${tr(TEXTES[c.statut])}</b>${pas(c.statut)}` : '';
+  if (c) $('suivi').querySelector('.qui-suivi').textContent = `${c.nom} · ${tr(TEXTES[c.plat])}`;
   document.title = (prete.length ? '🔔 ' : '') + tr(TEXTES.page);
   $('garde').hidden = !a.length;
   const vues = [...commandes].reverse(); vues.sort((x,y)=>(y.statut==='prete')-(x.statut==='prete'));
-  $('liste').innerHTML = vues.map(c=>`<li class="${c.statut}"><div class="dessin">${DESSIN[c.plat](c.avec)}</div><div><p class="qui"></p><p>${tr(TEXTES[c.plat])} <b>n° ${c.numero}</b></p><p class="etat">${tr(TEXTES[c.statut])}${c.statut==='recue'&&c.avant?` · ${c.avant} ${tr(TEXTES.avant)}`:''}</p>${c.statut==='prete'?`<p>${tr(TEXTES.venir)}</p>`:''}<p class="detail">${c.avec.map(k=>INGREDIENTS[k]?tr(INGREDIENTS[k]):'').filter(Boolean).join(', ')||tr(TEXTES.nature)}</p>${c.statut==='recue'?`<button class="lien" data-annule="${c.id}">${tr(aConfirmer===c.id?TEXTES.confirmer:TEXTES.annuler)}</button>`:''}</div></li>`).join('');
+  $('liste').innerHTML = vues.map(c=>`<li class="${c.statut}"><div class="dessin">${DESSIN[c.plat](c.avec)}</div><div><p class="qui"></p><p>${tr(TEXTES[c.plat])} <b>n° ${c.numero}</b></p><p class="etat">${tr(TEXTES[c.statut])}${c.statut==='recue'&&c.avant?` · ${c.avant} ${tr(TEXTES.avant)}`:''}</p>${c.statut==='prete'?`<p>${tr(TEXTES.venir)}</p>`:''}<p class="detail">${c.avec.map(k=>INGREDIENTS[k]?tr(INGREDIENTS[k]):'').filter(Boolean).join(', ')||tr(TEXTES.nature)}</p>${c.statut==='recue'?`<button class="lien" data-annule="${c.id}">${tr(aConfirmer===c.id?TEXTES.confirmer:TEXTES.annuler)}</button>`:''}</div>${pas(c.statut)}</li>`).join('');
   $('liste').querySelectorAll('.qui').forEach((e,i)=>e.textContent = vues[i].nom);
 }
 function sauve(){ memoire.ecris('commandes', commandes.slice(-30)); affiche(); }
 let minuteur, enCours = false;
 async function suis(){
-  clearTimeout(minuteur);
+  clearTimeout(minuteur); eveil();
   if (!actives().length || enCours) return;
   enCours = true;
   try {
-    const maj = await appelle('suivre', {p_ids:actives().map(c=>c.id)}); let pret = false, change = false;
+    const maj = await appelle('suivre', {p_ids:actives().map(c=>c.id)}); let pret = false, accepte = false, change = false;
     for (const c of actives()){
       const n = maj.find(x=>x.id===c.id), statut = n ? n.statut : 'annulee';
       if (statut==='prete' && c.statut!=='prete') pret = true;
+      if (statut==='preparation' && c.statut==='recue') accepte = true;
       if (statut!==c.statut || (n && n.avant!==c.avant)) change = true;
       c.statut = statut; c.avant = n ? n.avant : 0;
     }
     if (change) sauve();
     if (pret){ sonne([659,784,1047,1319]); if (navigator.vibrate) navigator.vibrate([300,120,300,120,500]); if (!$('dialog').open) $('dialog').showModal(); $('dialog').scrollTop = 0; }
+    else if (accepte){
+      sonne([659,880]); if (navigator.vibrate) navigator.vibrate(200);
+      $('suivi').classList.remove('accepte'); void $('suivi').offsetWidth; $('suivi').classList.add('accepte');
+      if (!$('dialog').open && !compos[menu].length) $('dialog').showModal(); // sans interrompre une composition en cours
+    }
   } catch {} finally { enCours = false; }
   if (actives().length) minuteur = setTimeout(suis, 4000);
 }
-document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) suis(); });
+let verrou = null, demande = false;
+async function eveil(){ // l'écran reste allumé tant qu'une commande est en cours, sinon le téléphone se verrouille et ne sonne pas
+  const utile = actives().length > 0;
+  if (!utile && verrou){ verrou.release().catch(()=>{}); verrou = null; }
+  if (!utile || verrou || demande || document.hidden || !navigator.wakeLock) return;
+  demande = true;
+  try { verrou = await navigator.wakeLock.request('screen'); verrou.addEventListener('release', ()=>verrou = null); } catch {}
+  demande = false;
+}
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ suis(); eveil(); } });
 addEventListener('online', suis);
 
 $('form').addEventListener('submit', async e=>{
