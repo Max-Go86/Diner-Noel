@@ -7,7 +7,7 @@ const INGREDIENTS = {
   jalapeno:['Jalapeños (ça pique)','Jalapeños (pikant)'], champignon:['Champignons','Champignons'], roquette:['Roquette','Rucola'], ciboulette:['Ciboulette','Bieslook'], noix:['Noix','Walnoten'], miel:['Miel','Honing'],
   ketchup:['Ketchup','Ketchup'], mayo:['Mayonnaise','Mayonaise'], dijon:['Moutarde de Dijon','Dijonmosterd'], douce:['Moutarde douce','Zachte mosterd'], andalouse:['Andalouse','Andalouse'],
   jammie:['Jammie (sucrée, oignons frits)','Jammie (zoet, met crispy uitjes)'],
-  truffe:['Spicy mayo truffe','Spicy truffelmayo'], samourai:['Samouraï','Samurai'], algerienne:['Algérienne','Algérienne'],
+  poivre:['Sauce au poivre','Pepersaus'], truffe:['Spicy mayo truffe','Spicy truffelmayo'], samourai:['Samouraï','Samurai'], algerienne:['Algérienne','Algérienne'],
   citron:['Citron','Citroen'],
   tartiner:['Nutella','Nutella'], chocolat:['Sauce au chocolat','Chocolade\u00ADsaus'], erable:['Sirop d’érable','Ahornsiroop'], confiture:['Confiture','Confituur'],
   canne:['Sucre de canne','Kinnekes\u00ADsuiker'], impalpable:['Sucre impalpable','Bloemsuiker'], speculoos:['Spéculoos écrasés','Speculoos\u00ADkruimels'], chantilly:['Chantilly','Slagroom'], glace:['Boule de glace vanille','Bolletje vanille-ijs']
@@ -18,7 +18,7 @@ const MENUS = {
   burger:{onglet:'#burgers', titre:['Ton burger','Je burger'], groupes:[
       [['Viande','Vlees'],['steak','bacon','jambon']], [['Fromage','Kaas'],['cheddar','raclette','herve','frais']],
       [['Garniture','Extra’s'],['salade','tomate','oignon','confit','cornichon','jalapeno','frits']],
-      [['Sauce','Saus'],['ketchup','mayo','dijon','douce','andalouse','jammie','truffe','samourai','algerienne']]]},
+      [['Sauce','Saus'],['ketchup','mayo','dijon','douce','andalouse','jammie','poivre','truffe','samourai','algerienne']]]},
   crepe:{onglet:'#crepes', titre:['Ta crêpe salée','Je zoute pannenkoek'], groupes:[
       [['Base','Basis'],['jambon','serrano','lard','saumon','oeuf']], [['Fromage','Kaas'],['emmental','raclette','chevre','frais','parmesan']],
       [['Garniture','Extra’s'],['champignon','tomate','roquette','oignon','confit','frits','ciboulette','noix','miel','citron']]]},
@@ -59,7 +59,7 @@ const ICONES = {
   ciboulette:'<path d="M28 58Q22 30 10 10M30 58Q28 30 24 5M32 58q2-28 4-54M34 58q4-26 16-48M36 58q6-18 20-34" fill="none" stroke="#3f8f38" stroke-width="4" stroke-linecap="round"/><rect x="23" y="42" width="18" height="6" rx="3" fill="#f4bb3a"/>',
   noix:'<path d="M31 8Q17 1 11 14 2 22 8 33q-2 14 10 18 7 9 13 3zM33 8q14-7 20 6 9 8 3 19 2 14-10 18-7 9-13 3z" fill="#c8935a" stroke="#7c4f24" stroke-width="2.5"/><path d="M22 18q-6 5 1 9t-2 11M42 18q6 5-1 9t2 11" fill="none" stroke="#7c4f24" stroke-width="3" stroke-linecap="round"/>',
   miel:pot('#f0a81f','#8a4f16')+'<path d="M32 29l9 5v10l-9 5-9-5V34z" fill="#ffd97a"/>',
-  ketchup:flacon('#d0201d'), mayo:flacon('#fff0b8'), dijon:pot('#d9a520','#10362d')+'<rect x="19" y="32" width="26" height="16" rx="3" fill="#fff"/><path d="M24 40h16" stroke="#bd1b2c" stroke-width="5" stroke-linecap="round"/>', douce:flacon('#f7cf3c'), andalouse:flacon('#f3a06f'), jammie:flacon('#a8552f'), truffe:flacon('#cdb58c'), samourai:flacon('#ef6a2f'), algerienne:flacon('#d98a1f'),
+  ketchup:flacon('#d0201d'), mayo:flacon('#fff0b8'), dijon:pot('#d9a520','#10362d')+'<rect x="19" y="32" width="26" height="16" rx="3" fill="#fff"/><path d="M24 40h16" stroke="#bd1b2c" stroke-width="5" stroke-linecap="round"/>', douce:flacon('#f7cf3c'), andalouse:flacon('#f3a06f'), jammie:flacon('#a8552f'), poivre:flacon('#7d6650'), truffe:flacon('#cdb58c'), samourai:flacon('#ef6a2f'), algerienne:flacon('#d98a1f'),
   citron:agrume('#f2cb1f','#ffe45c'),
   tartiner:pot('#5b2d17','#fff" stroke="#10362d" stroke-width="2')+'<rect x="20" y="33" width="24" height="15" rx="3" fill="#fff"/><path d="M25 40.5h14" stroke="#bd1b2c" stroke-width="5" stroke-linecap="round"/>',
   chocolat:flacon('#4a2010'),
@@ -91,7 +91,7 @@ const COUCHES = {
   cornichon:[10, y=>rep(4,i=>`<rect x="${25+i*39}" y="${y}" width="32" height="10" rx="5" fill="#93a83a" stroke="#5f7420" stroke-width="2"/>`)],
   jalapeno:[9, y=>rep(5,i=>`<rect x="${22+i*32}" y="${y}" width="24" height="9" rx="4.5" fill="#3f9a3a" stroke="#1f6626" stroke-width="2"/><circle cx="${34+i*32}" cy="${y+4.5}" r="1.8" fill="#f2f0c0"/>`)],
   frits:[11, y=>rep(13,i=>`<rect x="${20+i*12.3}" y="${y+(i%3)*2}" width="14" height="7" rx="3" fill="${i%2?'#c9812a':'#e2a548'}" transform="rotate(${i%2?22:-18} ${27+i*12.3} ${y+5})"/>`)],
-  andalouse:coulis('#f3a06f'), samourai:coulis('#ef6a2f'), algerienne:coulis('#d98a1f'), ketchup:coulis('#c9201d')
+  andalouse:coulis('#f3a06f'), poivre:coulis('#7d6650'), samourai:coulis('#ef6a2f'), algerienne:coulis('#d98a1f'), ketchup:coulis('#c9201d')
 };
 function dessineBurger(avec, neuf){
   const cles = Object.keys(COUCHES).filter(k=>avec.includes(k));
