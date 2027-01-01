@@ -128,9 +128,9 @@ const INGREDIENTS = {
   ketchup:['Ketchup','Ketchup'], mayo:['Mayonnaise','Mayonaise'], dijon:['Moutarde de Dijon','Dijonmosterd'], douce:['Moutarde douce','Zachte mosterd'], andalouse:['Andalouse','Andalouse'],
   jammie:['Jammie (sucrée, oignons frits)','Jammie (zoet, met crispy uitjes)'],
   truffe:['Spicy mayo truffe','Spicy truffelmayo'], samourai:['Samouraï','Samurai'], algerienne:['Algérienne','Algérienne'],
-  banane:['Banane','Banaan'], pomme:['Pommes caramélisées','Gebakken appeltjes'], poire:['Poire','Peer'], orange:['Orange','Sinaasappel'], citron:['Citron','Citroen'],
-  tartiner:['Pâte à tartiner','Choco'], chocolat:['Chocolat fondu','Warme chocolade\u00ADsaus'], caramel:['Caramel beurre salé','Karamel met zeezout'], confiture:['Confiture','Confituur'],
-  sucre:['Sucre','Suiker'], cannelle:['Cannelle','Kaneel'], speculoos:['Spéculoos écrasés','Speculoos\u00ADkruimels'], chantilly:['Chantilly','Slagroom'], glace:['Glace vanille','Vanille-ijs']
+  citron:['Citron','Citroen'],
+  tartiner:['Pâte à tartiner','Choco'], chocolat:['Sauce au chocolat','Chocolade\u00ADsaus'], caramel:['Caramel beurre salé','Karamel met zeezout'], confiture:['Confiture','Confituur'],
+  canne:['Sucre de canne','Kinnekes\u00ADsuiker'], impalpable:['Sucre impalpable','Bloemsuiker'], speculoos:['Spéculoos écrasés','Speculoos\u00ADkruimels'], chantilly:['Chantilly','Slagroom'], glace:['Boule de glace vanille','Bolletje vanille-ijs']
 };
 /* Niveau de piquant, de 1 à 3 piments */
 const PIQUANT = {dijon:1, truffe:2, samourai:2, algerienne:3};
@@ -143,8 +143,8 @@ const MENUS = {
       [['Base','Basis'],['jambon','serrano','lard','saumon','oeuf']], [['Fromage','Kaas'],['emmental','raclette','chevre','frais','parmesan']],
       [['Garniture','Extra’s'],['champignon','tomate','roquette','oignon','confit','frits','ciboulette','noix','miel','citron']]]},
   sucree:{onglet:'#sucrees', titre:['Ta crêpe sucrée','Je zoete pannenkoek'], groupes:[
-      [['Fruits','Fruit'],['banane','pomme','poire','orange','citron']], [['Nappage','Sauzen en smeersels'],['tartiner','chocolat','caramel','confiture','miel']],
-      [['Et par-dessus','Afwerking'],['sucre','cannelle','speculoos','noix','chantilly','glace']]]}
+      [['Nappage','Sauzen en smeersels'],['tartiner','chocolat','caramel','confiture','miel']],
+      [['Et par-dessus','Afwerking'],['canne','impalpable','speculoos','noix','chantilly','glace']]]}
 };
 /* ---- Fin de la partie à modifier ---- */
 
@@ -180,16 +180,13 @@ const ICONES = {
   noix:'<path d="M31 8Q17 1 11 14 2 22 8 33q-2 14 10 18 7 9 13 3zM33 8q14-7 20 6 9 8 3 19 2 14-10 18-7 9-13 3z" fill="#c8935a" stroke="#7c4f24" stroke-width="2.5"/><path d="M22 18q-6 5 1 9t-2 11M42 18q6 5-1 9t2 11" fill="none" stroke="#7c4f24" stroke-width="3" stroke-linecap="round"/>',
   miel:pot('#f0a81f','#8a4f16')+'<path d="M32 29l9 5v10l-9 5-9-5V34z" fill="#ffd97a"/>',
   ketchup:flacon('#d0201d'), mayo:flacon('#fff0b8'), dijon:pot('#d9a520','#10362d')+'<rect x="19" y="32" width="26" height="16" rx="3" fill="#fff"/><path d="M24 40h16" stroke="#bd1b2c" stroke-width="5" stroke-linecap="round"/>', douce:flacon('#f7cf3c'), andalouse:flacon('#f3a06f'), jammie:flacon('#a8552f'), truffe:flacon('#cdb58c'), samourai:flacon('#ef6a2f'), algerienne:flacon('#d98a1f'),
-  banane:'<path d="M14 7q5-3 7 2 3 29 37 33 4 3 1 7-9 9-23 7Q12 51 11 22q0-8 3-15z" fill="#ffd94a" stroke="#c99a1c" stroke-width="2"/><path d="M19 22q5 22 30 26" fill="none" stroke="#e0b02c" stroke-width="3" stroke-linecap="round"/><path d="M13 9q4-4 7-1" stroke="#6d4a17" stroke-width="5" stroke-linecap="round"/>',
-  pomme:'<path d="M32 18Q20 9 11 20 2 34 14 50q9 11 18 5 9 6 18-5 12-16 3-30-9-11-21-2z" fill="#d9822b"/><path d="M5 30q3-16 17-15 10 3 10 3 10-7 20 0 7 6 6 15-4 7-8 0-4 12-9 0-5 16-11 2-5 10-10-2-8 8-15-3z" fill="#a4500f"/><path d="M32 18q0-8 6-13" stroke="#6d3a12" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 24q3-4 7-4" stroke="#f3b36a" stroke-width="3.5" stroke-linecap="round" fill="none"/>',
-  poire:'<path d="M32 10q10 0 10 13 1 6 7 12 9 24-17 25Q6 59 15 35q6-6 7-12 0-13 10-13z" fill="#b9cb4a"/><path d="M32 11q1-5 6-8" stroke="#6d4a17" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M21 40q-3 7 2 12" stroke="#e8f0a5" stroke-width="4" stroke-linecap="round" fill="none"/>',
-  orange:agrume('#f08a1d','#ffa63d'), citron:agrume('#f2cb1f','#ffe45c'),
+  citron:agrume('#f2cb1f','#ffe45c'),
   tartiner:pot('#5b2d17','#fff" stroke="#10362d" stroke-width="2')+'<rect x="20" y="33" width="24" height="15" rx="3" fill="#fff"/><path d="M25 40.5h14" stroke="#bd1b2c" stroke-width="5" stroke-linecap="round"/>',
-  chocolat:'<rect x="9" y="6" width="46" height="52" rx="5" fill="#3f1d0e"/>'+[0,1,2,3,4,5].map(i=>`<rect x="${14+(i%2)*19}" y="${11+(i/2|0)*15}" width="17" height="12" rx="2" fill="#6b3a20"/>`).join(''),
+  chocolat:flacon('#4a2010'),
   caramel:'<path d="M8 26h48l-5 27q-1 5-6 5H19q-5 0-6-5z" fill="#fff" stroke="#10362d" stroke-opacity=".35" stroke-width="2"/><path d="M6 20q0-6 26-6t26 6v7q0 5-4 5t-4-5v8q0 5-4 5t-4-5v-8H26v14q0 5-4 5t-4-5V27h-4v3q0 4-4 4t-4-4z" fill="#c8741a"/><path d="M16 20q8-3 18-2" stroke="#f0b25f" stroke-width="3" stroke-linecap="round" fill="none"/>',
   confiture:pot('#c0213f','#fff" stroke="#bd1b2c" stroke-width="2')+'<path d="M32 49q-9-7-9-12 0-4 9-4t9 4q0 5-9 12z" fill="#ff9aa9"/>',
-  sucre:[[12,32],[32,32],[22,13]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="19" rx="3" fill="#fff" stroke="#9fb3ab" stroke-width="2.5"/>`).join(''),
-  cannelle:[[10,-8],[26,6],[42,-4]].map(([x,a])=>`<g transform="rotate(${a} 32 32)"><rect x="${x}" y="6" width="12" height="52" rx="5" fill="#a5582a"/><path d="M${x+6} 9v46" stroke="#6f3413" stroke-width="3"/></g>`).join('')+'<path d="M6 36h52" stroke="#f4d9a4" stroke-width="5"/>',
+  canne:'<path d="M4 50Q20 44 27 18q5-9 10 0 7 26 23 32 2 6-5 6H9q-7 0-5-6z" fill="#b9752f" stroke="#7f4a17" stroke-width="2"/><path d="M28 28l1 1M36 34l1 1M25 40l1 1M33 46l1 1M44 44l1 1M17 49l1 1M50 51l1 1" stroke="#e3ab66" stroke-width="4" stroke-linecap="round"/>',
+  impalpable:'<path d="M4 50Q20 44 27 18q5-9 10 0 7 26 23 32 2 6-5 6H9q-7 0-5-6z" fill="#ffffff" stroke="#a9bab3" stroke-width="2"/><path d="M28 28l1 1M36 34l1 1M25 40l1 1M33 46l1 1M44 44l1 1M17 49l1 1M50 51l1 1" stroke="#d5dfda" stroke-width="4" stroke-linecap="round"/>',
   speculoos:'<path d="M12 7h40v6l4 4-4 5 4 5-4 5 4 5-4 5 4 5-4 4v6H12v-6l-4-4 4-5-4-5 4-5-4-5 4-5-4-5 4-4z" fill="#c07a35" stroke="#8a4a18" stroke-width="2"/><path d="M32 17v30M19 24l26 16M45 24 19 40" stroke="#8a4a18" stroke-width="3" stroke-linecap="round"/>',
   chantilly:'<path d="M12 56q-10-10 2-17-5-12 8-15-1-10 10-19 1 8 7 11 9 4 5 12 12 4 7 14 10 7 1 14z" fill="#fff" stroke="#a9bab3" stroke-width="2.5"/><path d="M17 41q14 8 32 0M23 26q9 6 19 1" fill="none" stroke="#c5d1cc" stroke-width="3" stroke-linecap="round"/>',
   glace:'<path d="M17 32h30L32 62z" fill="#d99a4a"/><path d="M23 34l14 16M41 34 27 50" stroke="#a5681f" stroke-width="2.5"/><path d="M12 32q-5-2-2-8Q12 4 32 4t22 20q3 6-2 8-5 6-10 0-5 6-10 0-5 6-10 0-5 6-10 0z" fill="#fff0bd" stroke="#dcc277" stroke-width="2"/>'
@@ -233,11 +230,6 @@ const filet = (c,l=6) => `<path d="M62 78q10-12 18 2t18 0 18 0 20-2M62 102q10-12
 const SUR_CREPE = {
   tartiner:nappe('#5b2d17')+'<path d="M76 84q24-14 46 0M72 104q28-14 56 0M78 124q22-12 44 0" fill="none" stroke="#7c4527" stroke-width="5" stroke-linecap="round"/>',
   confiture:nappe('#b51f3a')+pose([[80,84],[118,92],[96,118],[126,124]],'<circle r="5" fill="#dd4c63"/>'),
-  sucre:pose([[72,76],[90,70],[112,78],[130,74],[78,96],[100,92],[122,98],[136,110],[70,118],[92,114],[112,120],[84,134],[104,138],[126,134]],'<rect x="-3" y="-3" width="6" height="6" rx="1" fill="#fff" transform="rotate(25)"/>'),
-  pomme:pose([[76,80,-20],[104,76,10],[130,88,35],[74,110,-40],[102,108,5],[128,120,25],[92,134,-15]],'<path d="M-15-5q15 18 30 0-3 15-15 15T-15-5z" fill="#eeb04a" stroke="#b9661c" stroke-width="2.5"/>'),
-  banane:pose([[74,80],[100,74],[126,84],[80,106],[108,102],[132,114],[72,130],[98,130],[120,138]],'<circle r="11" fill="#fbe7a1" stroke="#e7c04f" stroke-width="2.5"/><path d="M0-4V4M-4 2 4-2" stroke="#b98d2c" stroke-width="2"/>'),
-  poire:pose([[80,84,-25],[120,82,20],[78,124,-15]],'<path d="M0-20q7 0 7 10 9 7 9 17 0 11-16 11T-16 7q0-10 9-17 0-10 7-10z" fill="#fbf8d6" stroke="#8fa03c" stroke-width="2"/><ellipse cy="7" rx="4" ry="5" fill="#dccf86"/>'),
-  orange:pose([[80,82],[122,84],[78,124],[122,124]],'<circle r="18" fill="#f08a1d"/><circle r="14.5" fill="#ffc26b"/><path d="M0-14V14M-12-7 12 7M-12 7 12-7" stroke="#f08a1d" stroke-width="2.5"/>'),
   chevre:pose([[80,82],[122,86],[84,126],[124,124]],'<circle r="16" fill="#e9e1cf"/><circle r="13" fill="#fffdf5"/>'),
   champignon:pose([[76,80,-15],[106,74,10],[132,92,30],[74,112,-35],[104,106,0],[126,126,20],[90,134,-10]],'<path d="M-13 1q0-13 13-13T13 1q0 3-4 3H4v8h-8V4h-5q-4 0-4-3z" fill="#d8b892" stroke="#8d6743" stroke-width="2"/>'),
   confit:pose([[76,78],[112,74,30],[132,100,80],[78,112,-20],[106,116,15],[88,136,40],[126,134,-30]],'<path d="M-10 0q5-9 10 0t10 0" fill="none" stroke="#9a5a1c" stroke-width="7" stroke-linecap="round"/><path d="M-10 0q5-9 10 0t10 0" fill="none" stroke="#efc277" stroke-width="4" stroke-linecap="round"/>'),
@@ -257,7 +249,8 @@ const SUR_CREPE = {
   ciboulette:pose([[80,94,30],[108,98,-40],[128,84,60],[94,134,-20],[122,126,20],[70,108,80],[104,72,10]],'<rect x="-7" y="-1.7" width="14" height="3.4" rx="1.7" fill="#3f8a34"/>'),
   noix:pose([[88,70,10],[134,104,40],[102,104,-20],[68,104,70],[102,138,0]],'<path d="M-9 0q0-9 9-7 9-2 9 7t-9 7q-9 2-9-7zM0-6V6" fill="#c08a4e" stroke="#7c4f24" stroke-width="2"/>'),
   miel:filet('#e9a11b',4), chocolat:filet('#3f1d0e',7), caramel:filet('#c8741a'),
-  cannelle:pose([[70,90],[86,98],[114,92],[132,104],[96,86],[108,124],[76,122],[124,134],[90,118]],'<circle r="2.2" fill="#7a3c12"/>'),
+  canne:pose([[72,76],[90,70],[112,78],[130,74],[78,96],[100,92],[122,98],[136,110],[70,118],[92,114],[112,120],[84,134],[104,138],[126,134]],'<rect x="-3" y="-3" width="6.5" height="6.5" rx="1.5" fill="#a8621f" transform="rotate(25)"/>'),
+  impalpable:pose([[78,82],[106,76],[130,92],[90,104],[118,108],[74,122],[102,132],[128,128]],'<circle r="14" fill="#fff" opacity=".55"/><circle r="7" fill="#fff" opacity=".8"/>'),
   speculoos:pose([[72,92,20],[90,82,-30],[116,90,45],[134,98,10],[92,118,60],[112,114,-15],[76,134,30],[128,130,-40],[104,140,15]],'<path d="M-6-4 5-5 7 3-3 5z" fill="#b5682a" stroke="#8a4a18"/>'),
   chantilly:'<path d="M78 120q-10-14 6-20-2-14 12-14 4-12 10 0 14 0 10 14 16 6 6 20-22 12-44 0z" fill="#fff" stroke="#d9dfe4" stroke-width="2"/><path d="M84 112q16 8 32 0M90 99q10 5 20 0" fill="none" stroke="#d9dfe4" stroke-width="2.5" stroke-linecap="round"/>',
   glace:'<circle cx="122" cy="120" r="21" fill="#fff1c2" stroke="#e8cf86" stroke-width="2"/><path d="M110 112q6-8 14-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
