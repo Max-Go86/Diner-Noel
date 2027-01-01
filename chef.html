@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Écran du chef</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+header{background:var(--cerise);color:#fff}
+.haut{max-width:84rem;margin:auto;padding:.8rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+h1{font-size:2rem}
+.haut button{font:700 1rem Figtree,system-ui,sans-serif;min-height:44px;padding:.4rem 1rem;border:0;border-radius:999px;background:#fff;color:var(--cerise);cursor:pointer}
+main{max-width:84rem;padding:1rem 1.25rem 3rem}
+#entree{max-width:24rem;margin:2rem auto;display:grid;gap:1rem}
+#entree label{font-weight:800;font-size:1.2rem}
+#entree input{display:block;width:100%;margin-top:.5rem;min-height:54px;padding:.5rem 1rem;border:2px solid var(--sapin);border-radius:14px;font:600 1.1rem Figtree,system-ui,sans-serif;color:var(--sapin);background:#fff}
+#alerte,#refus{font-weight:700;color:var(--cerise)}
+#alerte:not(:empty){background:#fff;border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem}
+#cuire{background:var(--sapin);color:#fff;border-radius:18px;padding:1rem 1.1rem}
+#cuire h2{color:var(--moutarde);font-size:1.4rem}
+#cuire ul{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+#cuire li{display:flex;align-items:center;gap:.5rem;background:#fff;color:var(--sapin);border-radius:12px;padding:.35rem .7rem;font-weight:700}
+#cuire li b{font-size:1.4rem}
+#cuire svg{width:2rem;height:2rem}
+.colonnes{display:grid;gap:1.5rem;margin-top:1.5rem;align-items:start}
+.colonnes>section{margin:0}
+.colonnes h2{font-size:1.5rem}
+.pile{display:grid;gap:.9rem;margin-top:.7rem}
+.rien{font-weight:600}
+.bon{background:#fff;border-radius:16px;padding:1rem;box-shadow:inset 0 0 0 2px #10362d1f}
+.bon.neuf{box-shadow:inset 0 0 0 4px var(--moutarde)}
+.tete{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:.8rem;align-items:center}
+.tete svg{display:block;width:100%;max-height:5rem}
+.bon h3{font-size:1.5rem;font-weight:800;overflow-wrap:anywhere}
+.bon .plat{font-weight:700;color:var(--cerise)}
+.bon ul{list-style:none;padding:0;margin:.7rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.bon li{display:flex;align-items:center;gap:.35rem;background:var(--menthe-clair);border-radius:10px;padding:.25rem .6rem .25rem .35rem;font-weight:700;line-height:1.15}
+.bon li svg{width:1.7rem;height:1.7rem;flex:none}
+.bon li .piments svg{width:1rem;height:1rem}
+.bon .sans{background:var(--cerise);color:#fff;padding:.4rem .7rem}
+.bon .btn{width:100%;min-height:54px;margin-top:.9rem;font-size:1.1rem}
+.prete .btn{background:var(--sapin)}
+.retour{font:700 1rem Figtree,system-ui,sans-serif;color:var(--sapin);background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pied{margin-top:3rem;border-top:2px solid #10362d30;padding-top:1rem}
+summary{font-weight:700;min-height:44px;cursor:pointer}
+@media(min-width:60rem){.colonnes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="haut"><h1>Écran du chef</h1><button id="son" hidden>Activer le son</button></div></header>
+<div class="damier"></div>
+<main>
+  <form id="entree" hidden>
+    <label>Code du chef<input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <p id="refus" role="alert"></p>
+    <button class="btn">Ouvrir</button>
+  </form>
+  <div id="ecran" hidden>
+    <p id="alerte" role="alert"></p>
+    <section id="cuire"><h2>Il reste à préparer</h2><ul id="totaux"></ul></section>
+    <div class="colonnes">
+      <section class="recue"><h2>À faire <span id="n-recue"></span></h2><div class="pile" id="recue"></div></section>
+      <section class="preparation"><h2>Je prépare <span id="n-preparation"></span></h2><div class="pile" id="preparation"></div></section>
+      <section class="prete"><h2>Prêt, à venir chercher <span id="n-prete"></span></h2><div class="pile" id="prete"></div></section>
+    </div>
+    <div class="pied">
+      <details><summary>Servies (<span id="n-servie"></span>)</summary><div class="pile" id="servie"></div></details>
+      <button class="retour" id="effacer">Effacer toutes les commandes</button>
+    </div>
+  </div>
+</main>
+<script src="menu.js"></script>
+<script>
+const PLATS = {burger:'Burger', crepe:'Crêpe salée', sucree:'Crêpe sucrée'};
+const ACTION = {recue:['preparation','Je prépare'], preparation:['prete','C’est prêt'], prete:['servie','Servi']};
+const RETOUR = {preparation:'recue', prete:'preparation', servie:'prete'};
+const A_CUIRE = ['steak','bacon','lard','oeuf','confit','champignon'];
+const VIDE = {recue:'Aucune commande en attente.', preparation:'Rien en cours.', prete:'Rien à venir chercher.', servie:'Rien pour le moment.'};
+const echappe = s => s.replace(/[&<>"']/g, c=>`&#${c.charCodeAt(0)};`);
+let code = memoire.lis('code-chef'), commandes = [], connues = null, rendu = '', minuteur, tour = 0;
+if (location.hash.length > 1){ code = decodeURIComponent(location.hash.slice(1)); history.replaceState(null,'',location.pathname); }
+
+function bon(c){
+  const connus = c.ingredients.filter(k=>INGREDIENTS[k]), min = Math.max(0, Math.floor((Date.now()-new Date(c.cree_le))/60000));
+  const sans = c.plat==='burger' && !connus.includes('steak') ? '<li class="sans">SANS STEAK</li>' : '';
+  const a = ACTION[c.statut];
+  return `<article class="bon${c.statut==='recue'&&min<1?' neuf':''}"><div class="tete"><div><p class="plat">${PLATS[c.plat]} n° ${c.numero}</p><h3>${echappe(c.nom)}</h3>${c.statut==='servie'?'':`<p>${min<1?'à l’instant':`il y a ${min} min`}</p>`}</div>${DESSIN[c.plat](connus)}</div>
+    <ul>${sans}${connus.map(k=>`<li>${icone(k)}<span>${INGREDIENTS[k][0]}${piments(k)}</span></li>`).join('') || (sans ? '' : '<li>&nbsp;Nature</li>')}</ul>
+    ${a?`<button class="btn" data-id="${c.id}" data-statut="${a[0]}">${a[1]}</button>`:''}
+    ${RETOUR[c.statut]?`<button class="retour" data-id="${c.id}" data-statut="${RETOUR[c.statut]}">Revenir en arrière</button>`:''}</article>`;
+}
+function dessine(){
+  const faire = commandes.filter(c=>c.statut==='recue'||c.statut==='preparation');
+  const totaux = [...Object.keys(PLATS).map(p=>[DESSIN[p](p==='burger'?['steak','cheddar','salade']:[]), PLATS[p], faire.filter(c=>c.plat===p).length]),
+    ...A_CUIRE.map(k=>[icone(k), INGREDIENTS[k] ? INGREDIENTS[k][0] : k, faire.filter(c=>c.ingredients.includes(k)).length])].filter(t=>t[2]);
+  const html = {totaux: totaux.map(([d,n,q])=>`<li>${d}<span><b>${q}</b> ${n}</span></li>`).join('') || '<li>Tout est fait !</li>'};
+  for (const s in VIDE){
+    const l = commandes.filter(c=>c.statut===s); if (s==='servie') l.reverse();
+    html['n-'+s] = s==='servie' ? l.length : l.length ? `(${l.length})` : '';
+    html[s] = l.map(bon).join('') || `<p class="rien">${VIDE[s]}</p>`;
+  }
+  const cle = JSON.stringify(html); if (cle===rendu) return; rendu = cle;
+  for (const id in html) $(id).innerHTML = html[id];
+  const n = commandes.filter(c=>c.statut==='recue').length; document.title = (n ? `(${n}) ` : '') + 'Écran du chef';
+}
+async function actualise(){
+  clearTimeout(minuteur); const t = ++tour;
+  try {
+    const l = await appelle('chef_liste', {p_code:code}); if (t!==tour) return;
+    memoire.ecris('code-chef', code); $('entree').hidden = true; $('ecran').hidden = false; $('alerte').textContent = '';
+    if (connues && l.some(c=>c.statut==='recue' && !connues.has(c.id))){ sonne([880,1175]); if (navigator.vibrate) navigator.vibrate(300); }
+    connues = new Set(l.map(c=>c.id)); commandes = l; dessine(); eveil();
+  } catch (e) {
+    if (t!==tour) return;
+    if (e.code==='28P01'){ memoire.ecris('code-chef', null); $('ecran').hidden = true; $('entree').hidden = false; $('refus').textContent = 'Ce code n’est pas le bon.'; return; }
+    if ($('ecran').hidden){ $('entree').hidden = false; $('code').value = code; $('refus').textContent = 'Pas de connexion. Réessaie.'; return; }
+    $('alerte').textContent = 'Connexion perdue. Les nouvelles commandes n’arrivent plus, je réessaie.';
+  }
+  minuteur = setTimeout(actualise, 3000);
+}
+document.querySelector('.colonnes').parentElement.addEventListener('click', async e=>{
+  const b = e.target.closest('[data-statut]'); if (!b) return;
+  const c = commandes.find(c=>c.id===b.dataset.id), avant = c.statut;
+  tour++; clearTimeout(minuteur); c.statut = b.dataset.statut; dessine();
+  try { await appelle('chef_statut', {p_code:code, p_id:c.id, p_statut:b.dataset.statut}); }
+  catch { c.statut = avant; dessine(); $('alerte').textContent = 'Le changement n’est pas passé. Réessaie.'; minuteur = setTimeout(actualise, 3000); return; }
+  actualise();
+});
+$('effacer').onclick = async () => {
+  if (!confirm('Effacer toutes les commandes ? C’est définitif, et la numérotation repart à 1.')) return;
+  try { await appelle('chef_effacer', {p_code:code}); } catch { $('alerte').textContent = 'Rien n’a été effacé. Réessaie.'; return; }
+  actualise();
+};
+$('entree').addEventListener('submit', e=>{ e.preventDefault(); code = $('code').value.trim().toLowerCase(); $('refus').textContent = ''; actualise(); });
+
+/* Son et écran toujours allumé */
+const etatSon = () => { $('son').hidden = !!(audio && audio.state==='running') || $('ecran').hidden; };
+$('son').onclick = () => { prepareSon(); setTimeout(()=>{ sonne([880,1175]); etatSon(); }, 100); };
+addEventListener('pointerdown', ()=>setTimeout(etatSon, 200)); setInterval(etatSon, 1500);
+let verrou;
+async function eveil(){ if (verrou || document.hidden || !navigator.wakeLock) return; try { verrou = await navigator.wakeLock.request('screen'); verrou.addEventListener('release', ()=>verrou = null); } catch {} }
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && code && !$('ecran').hidden) actualise(); });
+if (code) actualise(); else $('entree').hidden = false;
+</script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 # Diner-Noel
 
-Menus burgers, crêpes salées et crêpes sucrées à scanner, en français et en néerlandais, pour le dîner de Noël (16 personnes). Site statique, sans installation.
+Burgers, crêpes salées et crêpes sucrées à commander depuis son téléphone, en français et en néerlandais, pour le dîner de Noël (16 personnes).
 
-- `index.html` : l'atelier pour composer son burger (`#burgers`), sa crêpe salée (`#crepes`) ou sucrée (`#sucrees`), et le ticket à montrer au chef
+- `index.html` : l'atelier des invités. Ils composent, envoient au chef et suivent leur commande.
+- `chef.html` : l'écran du chef, protégé par un code. Le code n'est pas dans ce dépôt, qui est public.
+- `menu.js` : ingrédients, dessins et accès à la base, partagés par les deux pages
 - `courses.html` : la liste de courses à cocher
 - `affiche.html` : l'affiche A4 avec le QR code, à imprimer
+- Base de données : projet Supabase « diner-noel », schéma `prive`, structure visible dans ses migrations
 
 ## Mise en ligne
 
@@ -13,6 +16,6 @@ Adresse du menu : https://max-go86.github.io/Diner-Noel/ (c'est celle du QR code
 
 ## Modifier
 
-Les ingrédients sont dans `index.html`, entre les repères « À MODIFIER ICI » et « Fin de la partie à modifier ».
+Les ingrédients sont dans `menu.js`, entre les repères « À MODIFIER ICI » et « Fin de la partie à modifier ».
 Chaque texte y est écrit en `[français, néerlandais]`.
 Les courses sont dans la variable `COURSES` de `courses.html`.
