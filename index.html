@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diner de Noël : le menu burgers</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+header{background:var(--cerise);color:#fff}
+.hero{max-width:66rem;margin:auto;padding:2.5rem 1.25rem 2rem;display:grid;gap:1.5rem;align-items:center}
+h1{font-size:clamp(3.2rem,15vw,6.5rem);line-height:.95}
+.hero p{font-size:1.15rem;max-width:32ch;margin:1rem 0 1.4rem}
+.hero .btn{background:var(--moutarde);color:var(--sapin);display:inline-flex;align-items:center;text-decoration:none}
+.hero svg{width:min(100%,20rem);justify-self:center}
+.cartes{display:grid;gap:1rem;margin-top:1.25rem}
+.carte{background:#fff;border-radius:18px;padding:1.1rem;display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem 1.1rem;align-items:center}
+.carte svg{width:100%}
+.carte p{margin-top:.3rem}
+.carte .btn{grid-column:1/-1}
+.atelier{background:var(--sapin);color:#fff;border-radius:24px;padding:1.5rem 1.25rem;display:grid;gap:1.5rem}
+.atelier h2{color:var(--moutarde)}
+.apercu{display:grid;place-items:end center;min-height:13rem}
+.apercu svg{width:min(100%,17rem)}
+fieldset{border:0;padding:0;margin:1.2rem 0 0}
+legend{font-weight:700;padding:0;margin-bottom:.5rem}
+.choix{display:flex;flex-wrap:wrap;gap:.5rem}
+.choix label{position:relative;cursor:pointer}
+.choix input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.choix span{display:flex;align-items:center;min-height:44px;padding:.4rem 1rem;border-radius:999px;box-shadow:inset 0 0 0 2px #ffffff80;font-weight:600}
+.choix :checked+span{background:var(--moutarde);color:var(--sapin);box-shadow:none}
+.choix :focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.nom{display:block;font-weight:700;margin-top:1.2rem}
+.nom input{display:block;width:100%;margin-top:.5rem;min-height:48px;padding:.5rem 1rem;border:0;border-radius:12px;font:600 1rem Figtree,system-ui,sans-serif;color:var(--sapin);background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.atelier .clair{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.reste{display:grid;gap:1.75rem 2.5rem;margin-top:1.25rem}
+.reste ul{list-style:none;padding:0;margin:.6rem 0 0}
+.reste li{padding:.55rem 0;border-top:1.5px solid #10362d30}
+dialog{border:0;padding:0;background:#fff;color:var(--sapin);width:min(92vw,24rem);border-radius:6px;max-height:94vh}
+dialog::backdrop{background:#0a211cd9}
+.ticket{padding:1.5rem;text-align:center}
+.ticket svg{width:11rem;margin:.75rem auto 0;display:block}
+.ticket h2{font-size:2.3rem;overflow-wrap:anywhere}
+.ticket ul{list-style:none;padding:0;margin:1rem 0;text-align:left;border-top:2px dashed var(--sapin);border-bottom:2px dashed var(--sapin)}
+.ticket li{padding:.35rem 0;font-weight:600;font-size:1.15rem}
+.ticket .btn{width:100%;margin-top:1rem}
+footer{text-align:center;padding:1.5rem}
+@media(min-width:44rem){
+ .hero{grid-template-columns:1.2fr 1fr;padding-block:3.5rem}
+ .cartes,.reste{grid-template-columns:1fr 1fr}
+ .atelier{grid-template-columns:1fr 1.3fr;padding:2.25rem;align-items:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1>Diner de Noël</h1>
+      <p>Choisis ton burger, montre ton ticket au chef, et file à la plancha.</p>
+      <a class="btn" href="#burgers">Voir les burgers</a>
+    </div>
+    <div id="hero" aria-hidden="true"></div>
+  </div>
+  <div class="damier"></div>
+</header>
+<main>
+  <section id="burgers">
+    <h2>Les burgers</h2>
+    <div class="cartes" id="cartes"></div>
+  </section>
+
+  <section class="atelier" id="atelier">
+    <div class="apercu" id="apercu" role="img" aria-label="Aperçu de ton burger"></div>
+    <form id="form">
+      <h2>Compose le tien</h2>
+      <div id="groupes"></div>
+      <label class="nom">Ton prénom
+        <input id="prenom" maxlength="20" autocomplete="given-name" required>
+      </label>
+      <div class="actions">
+        <button class="btn">Créer mon ticket</button>
+        <button class="btn clair" type="button" id="revoir" hidden>Revoir mon ticket</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Et à côté du burger</h2>
+    <div class="reste">
+      <div><h3>À l'apéro</h3><ul>
+        <li>Tomates crevettes</li><li>Lumpia et scampi frits</li><li>Focaccia</li><li>Quiches</li><li>Petits akouskis</li></ul></div>
+      <div><h3>Au four et au gourmet</h3><ul>
+        <li>Camemberts feuilletés au miel</li><li>Fromage à raclette, à faire fondre soi-même</li></ul></div>
+      <div><h3>Crêpes salées</h3><ul>
+        <li>Lard et fromage fondu</li><li>Saumon, fromage frais et citron</li></ul></div>
+      <div><h3>Crêpes sucrées</h3><ul>
+        <li>Sucre et citron</li><li>Pâte à tartiner</li><li>Confiture</li></ul></div>
+    </div>
+  </section>
+</main>
+<footer>Une allergie ? Dis-le au chef avant de commander.</footer>
+<dialog id="dialog" aria-labelledby="t-nom"><div class="ticket">
+  <p>Ticket pour le chef</p><h2 id="t-nom"></h2><div id="t-burger"></div><ul id="t-liste"></ul>
+  <p>Montre cet écran à la plancha.</p>
+  <button class="btn" id="fermer">Fermer</button>
+</div></dialog>
+
+<script>
+/* ---- À MODIFIER ICI : ingrédients et burgers ---- */
+const INGREDIENTS = {
+  steak:'Steak haché', lard:'Lard grillé',
+  cheddar:'Cheddar', raclette:'Raclette',
+  salade:'Salade', tomate:'Tomate', oignon:'Oignon rouge', cornichon:'Cornichons', frits:'Oignons frits',
+  traineau:'Sauce du Traîneau', bbq:'Barbecue', mayo:'Mayonnaise', ketchup:'Ketchup', moutarde:'Moutarde'
+};
+const GROUPES = [
+  ['Viande',['steak','lard']], ['Fromage',['cheddar','raclette']],
+  ['Garniture',['salade','tomate','oignon','cornichon','frits']],
+  ['Sauce',['traineau','bbq','mayo','ketchup','moutarde']]
+];
+const BURGERS = [
+  {nom:'Le Père Noël', texte:'Le classique : cheddar, salade, tomate, cornichons et sauce du Traîneau (mayo, ketchup, cornichons hachés).', avec:['steak','cheddar','salade','tomate','cornichon','traineau']},
+  {nom:'Le Renne Fumé', texte:'Cheddar, lard grillé, oignons frits croustillants et sauce barbecue.', avec:['steak','lard','cheddar','frits','bbq']},
+  {nom:'Le Chalet', texte:'Raclette fondue, oignon rouge, cornichons, mayonnaise et moutarde.', avec:['steak','raclette','oignon','cornichon','mayo','moutarde']},
+  {nom:'Le Petit Lutin', texte:'Pour les enfants : steak bien cuit, cheddar et ketchup. Rien de vert.', avec:['steak','cheddar','ketchup']}
+];
+/* ---- Fin de la partie à modifier ---- */
+
+const $ = id => document.getElementById(id);
+// Ordre d'empilage, du bas vers le haut : [hauteur, dessin à la position y]
+const rep = (n,f) => Array.from({length:n},(_,i)=>f(i)).join('');
+const coulis = c => [9, y=>`<path fill="${c}" d="M24 ${y}h152q6 0 6 5t-6 5h-18q-2 9-7 9t-7-9h-50q-2 6-6 6t-6-6H60q-2 11-7 11t-7-11H24q-6 0-6-5t6-5z"/>`];
+const fromage = c => [9, y=>`<path fill="${c}" d="M16 ${y}h168v8l-26 2-20 15-22-15H76l-16 11-18-11-26-2z"/>`];
+const COUCHES = {
+  mayo:coulis('#fff3cf'), moutarde:coulis('#dca51c'), salade:[11, y=>`<path fill="#63a83f" d="M10 ${y+2}q90-6 180 0 4 7-5 9-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 7-18 0-9 0-13-9z"/>`],
+  steak:[25, y=>`<rect x="14" y="${y}" width="172" height="25" rx="12" fill="#6b3a22"/><path d="M36 ${y+8}h14M78 ${y+15}h18M120 ${y+8}h12M150 ${y+16}h12" stroke="#4a2513" stroke-width="4" stroke-linecap="round"/>`],
+  cheddar:fromage('#f6a21b'), raclette:fromage('#f7dc86'),
+  lard:[11, y=>`<path d="M14 ${y+5}q14-9 28 0t28 0 28 0 28 0 28 0 30 0" fill="none" stroke="#b8402f" stroke-width="10" stroke-linecap="round"/><path d="M16 ${y+5}q14-9 28 0t28 0 28 0 28 0 28 0 26 0" fill="none" stroke="#f4b9a0" stroke-width="3"/>`],
+  tomate:[13, y=>`<rect x="20" y="${y}" width="76" height="13" rx="6" fill="#dd3b2c"/><rect x="104" y="${y}" width="76" height="13" rx="6" fill="#dd3b2c"/>`],
+  oignon:[8, y=>rep(4,i=>`<rect x="${22+i*40}" y="${y}" width="36" height="7" rx="3.5" fill="#ecd3e6" stroke="#9a4a86" stroke-width="2"/>`)],
+  cornichon:[10, y=>rep(4,i=>`<rect x="${25+i*39}" y="${y}" width="32" height="10" rx="5" fill="#93a83a" stroke="#5f7420" stroke-width="2"/>`)],
+  frits:[11, y=>rep(13,i=>`<rect x="${20+i*12.3}" y="${y+(i%3)*2}" width="14" height="7" rx="3" fill="${i%2?'#c9812a':'#e2a548'}" transform="rotate(${i%2?22:-18} ${27+i*12.3} ${y+5})"/>`)],
+  traineau:coulis('#ee9c76'), bbq:coulis('#54190f'), ketchup:coulis('#c9201d')
+};
+function dessine(avec){
+  const cles = Object.keys(COUCHES).filter(k=>avec.includes(k));
+  const h = 54 + 27 + cles.reduce((s,k)=>s+COUCHES[k][0]+1,0);
+  let y = h - 27, s = `<rect x="18" y="${y}" width="164" height="25" rx="11" fill="#d98f3d"/>`;
+  for (const k of cles){ y -= COUCHES[k][0]+1; s += COUCHES[k][1](y); }
+  s += `<path fill="#e5a04a" d="M16 ${y}v-8C16 ${y-38} 52 ${y-52} 100 ${y-52}s84 14 84 44v8q0 1-4 1H20q-4 0-4-1z"/>`
+    + [[62,-34],[88,-42],[116,-40],[142,-31],[102,-26]].map(([a,b])=>`<ellipse cx="${a}" cy="${y+b}" rx="5" ry="3" fill="#fff0cd"/>`).join('');
+  return `<svg viewBox="0 0 200 ${h}" aria-hidden="true">${s}</svg>`;
+}
+
+$('hero').innerHTML = dessine(['steak','lard','cheddar','salade','tomate','frits','bbq']);
+$('cartes').innerHTML = BURGERS.map((b,i)=>`<article class="carte">${dessine(b.avec)}<div><h3>${b.nom}</h3><p>${b.texte}</p></div><button class="btn" data-i="${i}" aria-label="Je prends ${b.nom}">Je prends celui-là</button></article>`).join('');
+$('groupes').innerHTML = GROUPES.map(([t,l])=>`<fieldset><legend>${t}</legend><div class="choix">${l.map(k=>`<label><input type="checkbox" value="${k}"><span>${INGREDIENTS[k]}</span></label>`).join('')}</div></fieldset>`).join('');
+
+const cases = [...document.querySelectorAll('#groupes input')];
+const choisis = () => cases.filter(c=>c.checked).map(c=>c.value);
+const maj = () => { $('apercu').innerHTML = dessine(choisis()); };
+const regle = avec => { cases.forEach(c=>c.checked=avec.includes(c.value)); maj(); };
+const memeListe = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
+$('groupes').addEventListener('change', maj);
+$('cartes').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  regle(BURGERS[b.dataset.i].avec); $('atelier').scrollIntoView();
+});
+
+let ticket = null;
+try { ticket = JSON.parse(localStorage.getItem('ticket')); } catch {}
+function montre(){
+  const b = BURGERS.find(b=>memeListe(b.avec,ticket.avec));
+  $('t-nom').textContent = ticket.nom;
+  $('t-burger').innerHTML = dessine(ticket.avec) + `<h3 style="margin-top:.75rem">${b?b.nom:'Burger sur mesure'}</h3>`;
+  $('t-liste').innerHTML = (ticket.avec.includes('steak')?'':'<li>SANS STEAK</li>') + ticket.avec.map(k=>`<li>${INGREDIENTS[k]}</li>`).join('');
+  $('dialog').showModal();
+}
+$('form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const nom = $('prenom').value.trim(); if(!nom){ $('prenom').value=''; $('prenom').reportValidity(); return; }
+  ticket = {nom, avec:choisis()};
+  try { localStorage.setItem('ticket', JSON.stringify(ticket)); } catch {}
+  $('revoir').hidden = false; montre();
+});
+$('revoir').onclick = montre;
+$('fermer').onclick = () => $('dialog').close();
+if (ticket && Array.isArray(ticket.avec)) { ticket.avec = ticket.avec.filter(k=>INGREDIENTS[k]); $('revoir').hidden=false; $('prenom').value=ticket.nom; regle(ticket.avec); }
+else { ticket = null; regle(BURGERS[0].avec); }
+</script>
+</body>
+</html>

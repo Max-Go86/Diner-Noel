@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diner de Noël : affiche à imprimer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@page{size:A4;margin:0}
+body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:210mm;min-height:296mm;margin:auto;display:flex;flex-direction:column;text-align:center}
+.haut{background:var(--cerise);color:#fff;padding:18mm 8mm 14mm}
+h1{font-size:clamp(3rem,13vw,26mm)}
+.bas{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9mm;padding:8mm}
+img{width:min(75vw,105mm)}
+.bas p{font-size:1.9rem;font-weight:700;line-height:1.25;text-wrap:balance}
+</style>
+</head>
+<body><div class="page">
+<div class="haut"><h1>Diner de Noël</h1></div><div class="damier"></div>
+<div class="bas"><p>Scanne et choisis ton burger</p><img src="qr.svg" alt="QR code vers le menu burgers"><p>Montre ton ticket à la plancha</p></div>
+<div class="damier"></div>
+</div></body>
+</html>
