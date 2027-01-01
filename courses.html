@@ -38,7 +38,7 @@ small{display:block;font-size:.9rem}
     <li><b>Sauce du Traîneau</b> : 6 c. à soupe de mayo, 2 de ketchup, 2 de cornichons hachés.</li>
     <li><b>Pommes caramélisées</b> : en dés à la poêle avec 30 g de beurre et 3 c. à soupe de sucre, 10 min.</li>
     <li><b>Beurre d'orange</b> : 80 g de beurre mou, 60 g de sucre, le zeste d'une orange et un peu de jus. À faire fondre sur la crêpe chaude.</li>
-    <li><b>L'Oklahoma Express</b> : une boule de haché sur la plancha très chaude, une poignée d'oignon en lamelles très fines dessus, puis écrase fort. Retourne quand les bords brunissent et cuis à cœur.</li></ul></div>
+    <li><b>Steaks avec ton haché</b> : une boule de haché sur la plancha très chaude puis écrase fort, avec des lamelles d'oignon dessus pour ceux qui en ont pris. Retourne quand les bords brunissent et cuis à cœur.</li></ul></div>
   <div class="bloc"><h2>Déjà à la maison</h2><ul>
     <li>16 petits pains, 18 hamburgers, 1 kg de haché</li>
     <li>Cornichons, sauce barbecue, mayonnaise</li>
@@ -50,35 +50,35 @@ small{display:block;font-size:.9rem}
 /* [article, quantité, pourquoi] */
 const COURSES = {
   'Pour les burgers':[
-    ['Bacon en tranches','400 g','Plus de stock, et 4 burgers en contiennent'],
+    ['Bacon en tranches','400 g','Plus de stock'],
     ['Cheddar en tranches','20 tranches','1 par burger, avec un peu de marge'],
-    ['Fromage de Herve doux','1 petit','Burger Le Liégeois'],
+    ['Fromage de Herve doux','1 petit','Burgers'],
     ['Oignons frits','200 g','Presque plus en stock'],
-    ['Jalapeños en rondelles','1 bocal','Burger Le Dragon des Neiges'],
-    ['Ananas en tranches','1 boîte','Burger Père Noël à Hawaï'],
-    ['Sirop de Liège','1 pot','Burger Le Liégeois'],
+    ['Jalapeños en rondelles','1 bocal',''],
+    ['Ananas en tranches','1 boîte','À griller sur la plancha'],
+    ['Sirop de Liège','1 pot',''],
     ['Salade iceberg ou batavia','1',''],
     ['Tomates rondes','4','Burgers et crêpes'],
-    ['Oignons rouges','3','Burger L’Oklahoma Express et crêpes'],
-    ['Ketchup','1 flacon','Le Petit Lutin et la sauce du Traîneau'],
+    ['Oignons rouges','3','Burgers et crêpes'],
+    ['Ketchup','1 flacon','Burgers et sauce du Traîneau'],
     ['Moutarde','1 pot','Si tu n\'en as plus']],
   'Pour les burgers, les crêpes et le gourmet':[
     ['Fromage à raclette en tranches','1 kg',''],
-    ['Confit d’oignons','1 pot','Le Chalet Raclette et L’Avalanche'],
-    ['Fromage frais','300 g','La Banquise et Le Dragon des Neiges'],
-    ['Miel','1 pot','Le Traîneau Doré et les camemberts']],
+    ['Confit d’oignons','1 pot','Burgers et crêpes'],
+    ['Fromage frais','300 g','Burgers et crêpes'],
+    ['Miel','1 pot','Crêpes et camemberts']],
   'Pour les crêpes salées':[
     ['Emmental râpé','200 g','En plus des 225 g que tu as'],
-    ['Champignons','250 g','La Forêt Enneigée'],
-    ['Bûche de chèvre','1','Le Traîneau Doré'],
-    ['Cerneaux de noix','100 g','Le Traîneau Doré'],
-    ['Parmesan','100 g','En copeaux, L’Étoile du Sud'],
+    ['Champignons','250 g',''],
+    ['Bûche de chèvre','1',''],
+    ['Cerneaux de noix','100 g',''],
+    ['Parmesan','100 g','En copeaux'],
     ['Roquette','1 sachet','']],
   'Pour les crêpes sucrées':[
     ['Bananes','6',''],
     ['Pommes','4','À caraméliser'],
-    ['Poires au sirop','1 boîte','La Belle des Neiges'],
-    ['Oranges','4','La Suzette Givrée'],
+    ['Poires au sirop','1 boîte',''],
+    ['Oranges','4','Crêpes et beurre d’orange'],
     ['Pâte à tartiner','1 pot',''],
     ['Chocolat noir','200 g','À faire fondre'],
     ['Caramel beurre salé','1 pot',''],
@@ -88,7 +88,7 @@ const COURSES = {
     ['Chantilly','2 bombes',''],
     ['Glace vanille','1 L','']],
   'Pour les pâtes à crêpes et les feuilletés':[
-    ['Œufs','24','12 pour les pâtes, 1 pour dorer, le reste pour La Petite Étoile'],
+    ['Œufs','24','12 pour les pâtes, 1 pour dorer, le reste pour les crêpes'],
     ['Lait demi-écrémé','2 L',''],
     ['Beurre','500 g','Pâtes, cuisson, pommes et beurre d’orange'],
     ['Sucre','1 kg',''],
