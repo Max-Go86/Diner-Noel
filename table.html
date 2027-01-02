@@ -43,6 +43,9 @@ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bon{font-size:8mm;color:var(--moutarde)}
 .bon+.bon{font-size:6.5mm;color:#fff;margin-top:1mm}
 .allergie{background:#fff;color:var(--cerise);border-radius:4mm;padding:4mm;text-align:center;font-size:4.3mm;font-weight:800;line-height:1.3}
+/* Cadre blanc voulu : les imprimantes n'impriment pas jusqu'au bord */
+.dehors .volet{box-sizing:border-box;border:6mm solid #fff;border-radius:11mm;background-clip:padding-box;padding:7mm 3mm 6mm}
+.dehors .dos{padding-left:4mm;padding-right:4mm}
 /* Plats */
 .plat{padding:7mm 6mm;gap:3mm}
 .plat.crepe{gap:7mm}.plat.sucree{gap:6mm}
