@@ -67,12 +67,14 @@ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sucree .ingr{gap:3.5mm 1.5mm;margin-top:2mm}
 .sucree .ingr li{min-height:12mm;grid-template-columns:12mm minmax(0,1fr);font-size:3.8mm}
 .sucree .ingr svg{width:12mm;height:12mm}
-@media print{.aide{display:none}.defile{overflow:visible}.feuille{margin:0}}
+@media print{.aide{display:none}.defile{overflow:visible}.feuille{margin:0}
+ /* Intérieur tourné de 180° : il sort à l'endroit avec un recto verso sur le bord long, le réglage habituel des imprimantes */
+ .dedans{transform:rotate(180deg)}}
 </style>
 </head>
 <body>
 <div class="aide">
-  <p>Imprime les 2 pages au format A4 paysage, <b>recto verso</b>, avec l'option « retourner sur le bord court », à 100 % et avec les graphiques d'arrière-plan.</p>
+  <p>Imprime les 2 pages au format A4 paysage, <b>recto verso</b>, avec l'option « retourner sur le bord long » (le réglage habituel), à 100 % et avec les graphiques d'arrière-plan.</p>
   <p>Pose la feuille avec les ingrédients vers toi. Rabats d'abord le volet de droite (crêpe sucrée), puis celui de gauche par-dessus. Le QR code se retrouve devant.</p>
   <a class="btn" href="table.pdf">Ouvrir le PDF à imprimer</a>
 </div>
