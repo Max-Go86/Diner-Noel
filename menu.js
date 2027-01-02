@@ -21,7 +21,7 @@ const MENUS = {
       [['Viande','Vlees'],['steak','bacon','jambon']], [['Fromage','Kaas'],['cheddar','raclette','herve']],
       [['Garniture','Extra’s'],['salade','tomate','oignon','confit','cornichon','jalapeno','frits']],
       [['Sauce','Saus'],['ketchup','mayo','dijon','douce','andalouse','jammie','poivre','truffe','samourai','algerienne']]]},
-  crepe:{onglet:'#crepes', titre:['Ta crêpe salée','Je gezoute pannenkoek'], groupes:[
+  crepe:{onglet:'#crepes', titre:['Ta crêpe salée','Je gezouten pannenkoek'], groupes:[
       [['Base','Basis'],['jambon','serrano','lard','saumon','oeuf']], [['Fromage','Kaas'],['emmental','raclette','chevre','frais','parmesan']],
       [['Garniture','Extra’s'],['champignon','tomate','roquette','oignon','confit','frits','ciboulette','noix','miel','citron']]]},
   sucree:{onglet:'#sucrees', titre:['Ta crêpe sucrée','Je zoete pannenkoek'], groupes:[
