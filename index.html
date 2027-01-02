@@ -70,6 +70,9 @@ dialog::backdrop{background:#0a211cd9}
 #erreur:empty{display:none}
 .btn:disabled{opacity:.6;cursor:default}
 .suivi{position:fixed;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:min(92vw,30rem);min-height:54px;padding:.6rem 1.2rem;border:0;border-radius:999px;background:var(--sapin);color:#fff;font:700 1rem/1.2 Figtree,system-ui,sans-serif;box-shadow:0 4px 18px #10362d66;cursor:pointer}
+.attente{background:var(--moutarde);border-radius:18px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+.attente b{display:block;font:400 1.5rem/1.15 Shrikhand,Georgia,serif;margin-bottom:.3rem}
+.attente[hidden]{display:none}
 .suivi[hidden]{display:none}
 .suivi{border-radius:20px;padding:.8rem 1.1rem;text-align:left}
 .suivi b{display:block;font-size:1.1rem;margin:.1rem 0 .5rem}
@@ -127,6 +130,7 @@ footer{text-align:center;padding:1rem 1.5rem 10rem}
     </div>
   </div>
   <form id="form">
+    <div id="attente" class="attente" role="status" hidden></div>
     <div id="groupes"></div>
     <label class="nom"><span data-t="prenom"></span>
       <input id="prenom" maxlength="20" autocomplete="given-name" required>
@@ -163,12 +167,26 @@ const TEXTES = {
   recue:['Envoyée, le chef va la voir','Verstuurd, de chef bekijkt het zo'], preparation:['Acceptée ! Le chef la prépare','Aanvaard! De chef maakt het klaar'], prete:['C’est prêt !','Klaar!'], servie:['Servie, bon appétit !','Geserveerd, smakelijk!'], annulee:['Annulée','Geannuleerd'],
   pas1:['Envoyée','Verstuurd'], pas2:['En préparation','In de maak'], pas3:['Prête','Klaar'], voir:['Voir','Bekijk'],
   avant:['avant toi','voor jou'], venir:['Viens chercher ta commande auprès du chef.','Haal je bestelling op bij de chef.'], nature:['Nature','Zonder beleg'],
+  attente:['Patience, la cuisine ouvre à {h} !','Nog even geduld, de keuken opent om {h}!'],
+  attenteSuite:['Prépare déjà ton burger : garde cette page ouverte, le bouton s’activera tout seul à {h}.','Stel je burger alvast samen: laat deze pagina open, de knop wordt om {h} vanzelf actief.'],
+  ouvreA:['Ouvre à {h}','Opent om {h}'],
   page:['Diner de Noël : burgers et crêpes','Kerstdiner: burgers en pannenkoeken']
 };
 const compos = {burger:[], crepe:[], sucree:[]};
 $('prenom').value = memoire.lis('prenom') || '';
 
-let menu;
+let menu, envoiEnCours = false;
+/* Ouverture de la cuisine : fermé de 4 h du matin jusqu'à l'heure prévue dans OUVERTURE */
+const heureBruxelles = () => new Intl.DateTimeFormat('fr-BE', {timeZone:'Europe/Brussels', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(new Date()).replace(/\D+/, ':').slice(0,5);
+const ferme = m => { const h = heureBruxelles(); return OUVERTURE[m] && h>='04:00' && h<OUVERTURE[m]; };
+const avecHeure = (t,m) => tr(t).replace('{h}', langue ? OUVERTURE[m].replace(':','.')+' uur' : OUVERTURE[m].replace(':','h'));
+function bouton(){
+  const f = ferme(menu);
+  $('attente').hidden = !f; $('attente').innerHTML = f ? `<b>${avecHeure(TEXTES.attente,menu)}</b>${avecHeure(TEXTES.attenteSuite,menu)}` : '';
+  $('creer').disabled = envoiEnCours || !!f;
+  $('creer').textContent = envoiEnCours ? tr(TEXTES.envoi) : f ? avecHeure(TEXTES.ouvreA,menu) : tr(TEXTES.creer);
+}
+setInterval(bouton, 5000);
 const choisis = () => [...document.querySelectorAll('#groupes input:checked')].map(c=>c.value);
 function maj(neuf){
   const c = compos[menu] = choisis();
@@ -177,7 +195,7 @@ function maj(neuf){
   $('vider').hidden = !c.length; $('erreur').textContent = '';
 }
 function ouvre(m){
-  menu = m; const M = MENUS[m];
+  menu = m; const M = MENUS[m]; bouton();
   document.querySelectorAll('.onglets button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.menu===m));
   $('titre').textContent = tr(M.titre);
   $('groupes').innerHTML = M.groupes.map(([t,l])=>`<fieldset><legend>${tr(t)}</legend><div class="tuiles">${l.map(k=>`<label><input type="checkbox" value="${k}"${compos[m].includes(k)?' checked':''}><span class="tuile">${icone(k)}<span>${tr(INGREDIENTS[k])}${piments(k)}</span></span></label>`).join('')}</div></fieldset>`).join('');
@@ -243,17 +261,18 @@ async function eveil(){ // l'écran reste allumé tant qu'une commande est en co
   try { verrou = await navigator.wakeLock.request('screen'); verrou.addEventListener('release', ()=>verrou = null); } catch {}
   demande = false;
 }
-document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ suis(); eveil(); } });
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ bouton(); suis(); eveil(); } });
 addEventListener('online', suis);
 
 $('form').addEventListener('submit', async e=>{
   e.preventDefault();
   const nom = $('prenom').value.trim(); if(!nom){ $('prenom').value=''; $('prenom').reportValidity(); return; }
   const plat = menu, avec = choisis(), cle = JSON.stringify([nom,plat,avec]);
+  if (ferme(plat)){ bouton(); return; }
   if (plat==='burger' && !avec.length){ $('erreur').textContent = tr(TEXTES.burgerVide); return; }
   // Le même essai garde le même identifiant : pas de doublon si la réponse s'est perdue en route
   if (!essai || essai.cle!==cle) essai = {cle, id:uuid()};
-  $('creer').disabled = true; $('creer').textContent = tr(TEXTES.envoi); $('erreur').textContent = '';
+  envoiEnCours = true; bouton(); $('erreur').textContent = '';
   try {
     const r = await appelle('commander', {p_id:essai.id, p_nom:nom, p_plat:plat, p_ingredients:avec});
     commandes.push({id:r.id, numero:r.numero, statut:r.statut, nom, plat, avec}); essai = null;
@@ -261,7 +280,7 @@ $('form').addEventListener('submit', async e=>{
     compos[plat] = []; ouvre(menu); enHaut();
     $('dialog').showModal(); $('dialog').scrollTop = 0; suis();
   } catch { $('erreur').textContent = tr(TEXTES.rate); }
-  $('creer').disabled = false; $('creer').textContent = tr(TEXTES.creer);
+  envoiEnCours = false; bouton();
 });
 $('liste').addEventListener('click', async e=>{
   const id = e.target.dataset.annule; if (!id) return;

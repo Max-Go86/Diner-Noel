@@ -14,6 +14,8 @@ const INGREDIENTS = {
 };
 /* Niveau de piquant, de 1 à 3 piments */
 const PIQUANT = {dijon:1, truffe:2, samourai:2, algerienne:3};
+/* Heure d'ouverture des commandes, par plat (heure de Bruxelles). Pour ouvrir tout de suite, vide les accolades : {} */
+const OUVERTURE = {burger:'17:30'};
 const MENUS = {
   burger:{onglet:'#burgers', titre:['Ton burger','Je burger'], groupes:[
       [['Viande','Vlees'],['steak','bacon','jambon']], [['Fromage','Kaas'],['cheddar','raclette','herve']],
