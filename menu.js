@@ -16,7 +16,7 @@ const INGREDIENTS = {
 const PIQUANT = {dijon:1, truffe:2, samourai:2, algerienne:3};
 const MENUS = {
   burger:{onglet:'#burgers', titre:['Ton burger','Je burger'], groupes:[
-      [['Viande','Vlees'],['steak','bacon','jambon']], [['Fromage','Kaas'],['cheddar','raclette','herve','frais']],
+      [['Viande','Vlees'],['steak','bacon','jambon']], [['Fromage','Kaas'],['cheddar','raclette','herve']],
       [['Garniture','Extra’s'],['salade','tomate','oignon','confit','cornichon','jalapeno','frits']],
       [['Sauce','Saus'],['ketchup','mayo','dijon','douce','andalouse','jammie','poivre','truffe','samourai','algerienne']]]},
   crepe:{onglet:'#crepes', titre:['Ta crêpe salée','Je zoute pannenkoek'], groupes:[
