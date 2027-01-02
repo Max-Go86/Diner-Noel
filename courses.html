@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diner de Noël : les courses</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:42rem;padding-top:2rem}
+h1{font-size:2.8rem;color:var(--cerise)}
+#compte{font-weight:700;margin:.5rem 0 1.5rem}
+#horsligne{font-size:.95rem;margin:-1rem 0 1.5rem}
+#horsligne:empty{display:none}
+h3{margin-top:1.75rem}
+ul{list-style:none;padding:0;margin:.5rem 0 0}
+#liste label{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.75rem;align-items:center;min-height:52px;padding:.5rem 0;border-top:1.5px solid #10362d30;cursor:pointer}
+#liste input{width:1.5rem;height:1.5rem;accent-color:var(--cerise);margin:0}
+small{display:block;font-size:.9rem}
+.perso{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem}
+.perso span{overflow-wrap:anywhere}
+.perso button{font:700 1rem Figtree,system-ui,sans-serif;min-height:44px;border:0;background:none;color:var(--cerise);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#ajout{margin-top:1.75rem}
+#ajout label{font-weight:800}
+#ajout div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;margin-top:.5rem}
+#ajout input{min-height:52px;min-width:0;padding:.5rem 1rem;border:2px solid var(--sapin);border-radius:14px;font:600 1.05rem Figtree,system-ui,sans-serif;color:var(--sapin);background:#fff}
+.q{font-weight:700;text-align:right}
+:checked~*{text-decoration:line-through;opacity:.6}
+.bloc{margin-top:3rem;background:var(--menthe-clair);border-radius:18px;padding:1.5rem 1.25rem}
+.bloc h2{font-size:1.6rem}
+.bloc li{padding:.45rem 0;border-top:1.5px solid #10362d20}
+.bloc li:first-child{border:0}
+</style>
+</head>
+<body>
+<div class="damier"></div>
+<main>
+  <h1>Les courses</h1>
+  <p>Pour 16 personnes : 10 adultes et 6 enfants.</p>
+  <p id="compte" aria-live="polite"></p>
+  <p id="horsligne" role="status"></p>
+  <div id="liste"></div>
+  <form id="ajout">
+    <label for="article">Ajouter un article</label>
+    <div><input id="article" maxlength="60" autocomplete="off" required><button class="btn">Ajouter</button></div>
+  </form>
+  <div class="bloc"><h2>Pâte à crêpes</h2><ul>
+    <li><b>Salée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 1 c. à café de sel.</li>
+    <li><b>Sucrée (20 à 24 crêpes)</b> : 500 g de farine, 1 L de lait, 6 œufs, 50 g de beurre fondu, 50 g de sucre.</li>
+    <li>À préparer la veille ou le matin, au frigo. Il te reste 500 g de farine en réserve.</li></ul></div>
+  <div class="bloc"><h2>À préparer d'avance</h2><ul>
+    <li><b>Tomates crevettes (8 grosses)</b> : coupe un chapeau, vide les tomates, sale l'intérieur et laisse-les égoutter à l'envers 15 à 20 min. Mélange 400 g de crevettes décortiquées et bien égouttées, 4 à 6 c. à soupe de mayonnaise, un filet de citron, de la ciboulette et du poivre. Goûte avant de saler. Remplis les tomates, remets le chapeau et garde au frigo. <b>La veille</b> : vide les tomates et garde-les à l'envers sur du papier absorbant, dans une boîte au frigo. <b>Le jour même</b> : prépare les crevettes et remplis les tomates, 2 h avant au plus.</li>
+    <li><b>Oignons cuits</b> : en lamelles à la poêle avec 30 g de beurre et une pincée de sel, à feu doux, 20 à 25 min. À réchauffer sur la plancha.</li>
+    <li><b>Steaks avec ton haché</b> : une boule de haché sur la plancha très chaude puis écrase fort, avec des lamelles d'oignon dessus pour ceux qui en ont pris. Retourne quand les bords brunissent et cuis à cœur.</li></ul></div>
+  <div class="bloc"><h2>Déjà à la maison</h2><ul>
+    <li>16 petits pains, 18 hamburgers, 1 kg de haché</li>
+    <li>Cornichons</li><li>Sauces : ketchup, mayonnaise, andalouse, Jammie, samouraï, algérienne, spicy mayo truffe, poivre, barbecue, moutarde de Dijon, moutarde douce</li><li>Boissons, huile, sel, poivre, serviettes, papier cuisson</li>
+    <li>1,5 kg de farine</li><li>250 à 300 g de lard à cuire, 400 g de saumon en dés</li><li>350 g de jambon, 100 g de jambon serrano</li><li>Cheddar, raclette en tranches, 225 g d'emmental, mini mozzarellas</li><li>12 huîtres</li>
+    <li>400 g de crevettes, 2 camemberts</li><li>2 focaccias, 2 quiches, akouskis</li>
+    <li>Apportés par un invité : lumpia et scampi frits</li></ul></div>
+</main>
+<script>
+/* [article, quantité, pourquoi] */
+const COURSES = {
+  'Pour les burgers':[
+    ['Pains à burger','8','En plus des 16 que tu as'],
+    ['Bacon en tranches','400 g','Plus de stock'],
+    ['Fromage de Herve doux','1 petit','Burgers'],
+    ['Oignons frits','200 g','Presque plus en stock'],
+    ['Jalapeños en rondelles','1 bocal',''],
+    ['Salade iceberg ou batavia','1',''],
+    ['Tomates rondes','4','Burgers et crêpes'],
+    ['Oignons rouges','3','Burgers et crêpes']],
+  'Pour les burgers et les crêpes':[
+    ['Ail','1 tête',''],
+    ['Oignons jaunes','1 kg','À cuire, pour les burgers et les crêpes'],
+    ['Fromage ail et fines herbes','300 g','Type Boursin, pour les crêpes'],
+    ['Miel','1 pot','Crêpes et camemberts']],
+  'Pour les crêpes salées':[
+    ['Emmental râpé','200 g','En plus des 225 g que tu as'],
+    ['Champignons','250 g',''],
+    ['Bûche de chèvre','1',''],
+    ['Cerneaux de noix','100 g',''],
+    ['Parmesan','100 g','En copeaux'],
+    ['Roquette','1 sachet','']],
+  'Pour les crêpes sucrées':[
+    ['Nutella','1 pot',''],
+    ['Sauce au chocolat','1 flacon',''],
+    ['Sirop d’érable','1 flacon',''],
+    ['Confiture','1 pot',''],
+    ['Spéculoos','1 paquet','À écraser'],
+    ['Sucre de canne (kinnekessuiker)','1 paquet','Si tu n\'en as pas'],
+    ['Sucre impalpable (bloemsuiker)','1 paquet','Si tu n\'en as pas'],
+    ['Chantilly','2 bombes',''],
+    ['Glace vanille','1 L','1 boule par crêpe']],
+  'Pour les pâtes à crêpes et les feuilletés':[
+    ['Œufs','24','12 pour les pâtes, 1 pour dorer, le reste pour les crêpes'],
+    ['Lait demi-écrémé','2 L',''],
+    ['Beurre','250 g','Pâtes, cuisson et oignons'],
+    ['Sucre blanc ordinaire','500 g','Pour la pâte sucrée'],
+    ['Pâtes feuilletées','4','1 par camembert, 2 pour le feuilleté mozzarella']],
+  'Pour l\'apéro':[
+    ['Chips','4 grands paquets',''],
+    ['Échalotes et vinaigre de vin rouge','2 et 1','Pour les huîtres'],
+    ['Grosses tomates pour les tomates crevettes','8','Bien rondes et fermes, 50 g de crevettes dans chacune'],
+    ['Citrons','4','Huîtres, crevettes et saumon'],
+    ['Ciboulette','2 bottes','Tomates crevettes et crêpes salées'],
+    ['Carottes et concombre','4 et 1','Crudités, surtout pour les enfants']]
+};
+const lis = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
+const ecris = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const echappe = s => s.replace(/[&<>"']/g, c=>`&#${c.charCodeAt(0)};`);
+let faits = lis('courses'), perso = lis('courses-perso');
+const liste = document.getElementById('liste');
+const ligne = (a,q,n,brut=a) => `<label><input type="checkbox" value="${a}"${faits.includes(brut)?' checked':''}><span>${a}${n?`<small>${n}</small>`:''}</span><span class="q">${q}</span></label>`;
+function dessine(){
+  liste.innerHTML = Object.entries(COURSES).map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${ligne(...x)}</li>`).join('')}</ul>`).join('')
+    + (perso.length ? `<h3>Mes ajouts</h3><ul>${perso.map((a,i)=>`<li class="perso">${ligne(echappe(a),'','',a)}<button type="button" data-retire="${i}">Retirer</button></li>`).join('')}</ul>` : '');
+  maj();
+}
+function maj(){
+  const c=[...liste.querySelectorAll('input')], ok=c.filter(x=>x.checked);
+  document.getElementById('compte').textContent = ok.length===c.length ? 'Tout est coché, bon réveillon !' : `${ok.length} sur ${c.length} dans le panier`;
+  faits = ok.map(x=>x.value); ecris('courses', faits);
+}
+liste.addEventListener('change', maj);
+liste.addEventListener('click', e=>{ const i = e.target.dataset.retire; if (i===undefined) return; perso.splice(i,1); ecris('courses-perso', perso); dessine(); });
+document.getElementById('ajout').addEventListener('submit', e=>{
+  e.preventDefault(); const c = document.getElementById('article'), a = c.value.trim(); c.value = '';
+  if (a && !perso.includes(a)) { perso.push(a); ecris('courses-perso', perso); dessine(); }
+});
+dessine();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('courses-sw.js', {scope:'courses.html'}).then(r=>{
+  const pret = () => document.getElementById('horsligne').textContent = 'Liste enregistrée sur ce téléphone : elle s’ouvre aussi sans réseau.';
+  const s = r.active || r.waiting || r.installing; if (s.state==='activated') return pret();
+  s.addEventListener('statechange', ()=>{ if (s.state==='activated') pret(); });
+}).catch(()=>{});
+</script>
+</body>
+</html>
